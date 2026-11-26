@@ -26,7 +26,7 @@ export default function rutasVivas() {
           if (!esPagina || Date.now() - ultima < 5000) return next();
           ultima = Date.now();
           try {
-            const r = await fetch(`${api}/api/v1/publico/comunidades`, { headers: { Accept: 'application/json' } });
+            const r = await fetch(`${api}/api/v1/publico/comunidades`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(4000) });
             if (!r.ok) return next();
             const slugs = (await r.json()).data.comunidades.map((c) => c.slug).sort();
             if (conocidas === null) {

@@ -30,6 +30,8 @@ export interface Datos { actualizado: string; ejemplo?: boolean; comunidades: Co
 export interface FotoPorCopiar { archivo: string; origen: string }
 
 const API = ((import.meta.env.SINAGUA_API_URL as string | undefined) ?? '').replace(/\/$/, '');
+/** Cuánto se espera a la API antes de avisar que no contesta. */
+const ESPERA_MS = 15000;
 let cache: Datos | null = null;
 let fotos: FotoPorCopiar[] = [];
 
@@ -41,7 +43,17 @@ export async function cargarDatos(): Promise<Datos> {
   // para ver al momento lo que el comité cambie en el escritorio.
   if (cache && !import.meta.env.DEV) return cache;
   if (API) {
-    const r = await fetch(`${API}/api/v1/publico/comunidades`, { headers: { Accept: 'application/json' } });
+    let r: Response;
+    try {
+      // Con tiempo límite: si el servidor acepta la conexión pero no contesta (por ejemplo, se
+      // está despertando en la nube), se avisa en vez de quedarse esperando sin fin.
+      r = await fetch(`${API}/api/v1/publico/comunidades`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(ESPERA_MS) });
+    } catch (e) {
+      const tardo = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
+      throw new Error(tardo
+        ? `La API pública de SINAGUA (${API}) no contestó en ${ESPERA_MS / 1000} segundos. Revisa que el servidor esté encendido.`
+        : `No se pudo conectar con la API pública de SINAGUA (${API}). Revisa que el servidor esté encendido.`);
+    }
     if (!r.ok) throw new Error(`La API pública de SINAGUA (${API}) respondió ${r.status}. Revisa que el servidor esté encendido.`);
     const json = (await r.json()) as { data: Omit<Datos, 'comunidades'> & { comunidades: (Omit<Comunidad, 'foto'> & { foto: FotoApi | null })[] } };
     fotos = [];

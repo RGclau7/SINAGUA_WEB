@@ -88,7 +88,7 @@ function barras(p: ReturnType<typeof periodo>) {
                 <line x1="0" x2={ANCHO} y1={ALTO} y2={ALTO} stroke="#B9CCD7" />
                 {bs.map((m) => (
                   <g>
-                    <rect x={m.x - m.b - 1.5} y={ALTO - m.he} width={m.b} height={m.he} rx="3" fill="#0B6E99"><title>{m.etq}: entró {pesos(m.entro)}</title></rect>
+                    <rect x={m.x - m.b - 1.5} y={ALTO - m.he} width={m.b} height={m.he} rx="3" fill="#0B6FA4"><title>{m.etq}: entró {pesos(m.entro)}</title></rect>
                     <rect x={m.x + 1.5} y={ALTO - m.hg} width={m.b} height={m.hg} rx="3" fill="#E39B3B"><title>{m.etq}: se gastó {pesos(m.gasto)}</title></rect>
                     <text x={m.x} y={ALTO + 20} text-anchor="middle" font-size="15" fill="#4A6070">{m.etq}</text>
                   </g>
@@ -167,7 +167,7 @@ function barras(p: ReturnType<typeof periodo>) {
   .grafica { width: 100%; height: auto; display: block; }
   .leyenda { display: flex; gap: 18px; font-size: 14px; color: var(--suave); margin-top: 8px; }
   .leyenda span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
-  .l-azul::before { background: #0B6E99; }
+  .l-azul::before { background: #0B6FA4; }
   .l-ambar::before { background: #E39B3B; }
   .conceptos { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
   .suave { color: var(--suave); }

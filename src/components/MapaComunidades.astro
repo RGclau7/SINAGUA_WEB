@@ -74,7 +74,7 @@ const p0 = puntos[0];
       return `<svg width="${w}" height="${h}" viewBox="0 0 28 36"><path d="M14 35 C14 35 2 21 2 13 a12 12 0 0 1 24 0 C26 21 14 35 14 35 z" fill="${color}" stroke="#fff" stroke-width="2.5"/><circle cx="14" cy="13" r="4.5" fill="#fff"/></svg>`;
     };
     const icono = (p: Punto, on: boolean) => L.divIcon({
-      className: 'pin-sinagua', html: pinHtml(on ? '#0B6E99' : colorPunto(p.cuadro), on),
+      className: 'pin-sinagua', html: pinHtml(on ? '#0B6FA4' : colorPunto(p.cuadro), on),
       iconSize: on ? [40, 52] : [30, 38], iconAnchor: on ? [20, 52] : [15, 38],
     });
     const imagen = (p: Punto) => {

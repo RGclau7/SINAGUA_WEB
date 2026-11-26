@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = async ({ params, props }) => {
-  const r = await fetch(props.origen as string);
+  const r = await fetch(props.origen as string, { signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`No se pudo bajar la foto ${params.archivo} (${r.status}).`);
   const tipo = TIPOS[String(params.archivo).split('.').pop() ?? ''] ?? 'application/octet-stream';
   return new Response(await r.arrayBuffer(), { headers: { 'Content-Type': tipo } });
