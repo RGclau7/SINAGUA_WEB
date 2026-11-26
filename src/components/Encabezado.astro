@@ -1,0 +1,35 @@
+---
+import Gota from './Gota.astro';
+interface Props { enInicio?: boolean }
+const { enInicio = false } = Astro.props;
+---
+<header class:list={["enc", { sobre: enInicio }]}>
+  <div class="wrap enc-in">
+    <a href="/" class="marca" aria-label="SINAGUA, inicio">
+      <span class="logo"><Gota /></span>
+      <span>SINAGUA</span>
+    </a>
+    <nav aria-label="Principal" class="nav">
+      {enInicio && <a class="nav-l" href="#ver">Qué puedes ver</a>}
+      {enInicio && <a class="nav-l" href="#mapa">Comunidades</a>}
+      {enInicio && <a class="nav-l" href="#preguntas">Preguntas</a>}
+      {!enInicio && <a class="nav-l" href="/">Buscar comunidad</a>}
+      <a class="btn nav-cta" href="/que-es">Qué es SINAGUA</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .enc { background: var(--azul-osc); color: #fff; }
+  .enc-in { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: var(--titulo); font-weight: 700; font-size: 19px; letter-spacing: .5px; }
+  .logo { width: 38px; height: 38px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .nav { display: flex; gap: 28px; align-items: center; }
+  .nav-l { color: #D7E9F2; text-decoration: none; }
+  .nav-l:hover { color: #fff; }
+  .nav-cta { min-height: 42px; padding: 0 18px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-weight: 600; transition: background .25s, border-color .25s; }
+  .nav-cta:hover { background: #fff; color: var(--azul-osc); border-color: #fff; }
+  .nav-l { transition: color .2s; }
+  .enc.sobre { background: transparent; position: relative; z-index: 3; }
+  .enc.sobre .logo { background: rgba(255,255,255,.95); }
+  @media (max-width: 760px) { .nav-l { display: none; } .nav-cta { font-size: 15px; padding: 0 12px; } }
+</style>

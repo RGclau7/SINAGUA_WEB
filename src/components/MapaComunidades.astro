@@ -1,0 +1,171 @@
+---
+// Mapa con las comunidades que publican sus cuentas. Leaflet se descarga solo cuando el mapa
+// aparece en pantalla, para que el inicio cargue rápido.
+import { pesos, pct, periodo, portada, type Comunidad } from '../lib/datos';
+import ImagenComunidad from './ImagenComunidad.astro';
+import Icono from './Icono.astro';
+interface Props { comunidades: Comunidad[] }
+const { comunidades } = Astro.props;
+const puntos = comunidades.map((c) => {
+  const p = portada(c.nombre);
+  return {
+    slug: c.slug, nombre: c.nombre, lugar: [c.municipio, c.estado].filter(Boolean).join(', '), lat: c.lat, lng: c.lng, foto: c.foto,
+    iniciales: p.iniciales, color: p.color, claro: p.claro,
+    caja: pesos(c.caja), entro: pesos(periodo(c, 6).entro), pct: pct(c), cuadro: c.ultimoCorte?.cuadro ?? null,
+  };
+});
+const textoCorte = (v: boolean | null) => v === null ? 'Todavía no hay cortes de caja' : v ? 'El último corte de caja cuadró' : 'El último corte de caja no cuadró';
+const colorPunto = (v: boolean | null) => v === null ? '#7A8B96' : v ? '#2E8A6A' : '#B8661F';
+const claseCorte = (v: boolean | null) => v === null ? 'chip chip-sin' : v ? 'chip chip-ok' : 'chip chip-pend';
+const c0 = comunidades[0];
+const p0 = puntos[0];
+---
+<div class="explora" data-mapa>
+  <div class="lienzo">
+    <div class="leaflet-host" data-host aria-label="Mapa de comunidades" role="region"></div>
+    <p class="cargando" data-cargando>Cargando mapa…</p>
+  </div>
+  <div class="panel" aria-live="polite">
+    <div data-imagen><ImagenComunidad c={c0} alto={160} /></div>
+    <div class="panel-in">
+      <div>
+        <strong class="nom" data-f="nombre">{p0.nombre}</strong>
+        <span class="lug" data-f="lugar">{p0.lugar}</span>
+      </div>
+      <div class="cifras">
+        <span><small>Hay en caja</small><b class="azul" data-f="caja">{p0.caja}</b></span>
+        <span><small>Entró en 6 meses</small><b data-f="entro">{p0.entro}</b></span>
+      </div>
+      <div class="barra-bloque">
+        <div class="fila"><span>Familias al corriente</span><strong data-f="pct">{p0.pct}%</strong></div>
+        <div class="barra"><div data-barra style={`width:${p0.pct}%`}></div></div>
+      </div>
+      <span data-estado class={claseCorte(p0.cuadro)}>
+        <Icono nombre="escudo-ok" tam={18} clase="si-ok" />
+        <Icono nombre="alerta" tam={18} clase="si-pend" />
+        <span data-estado-texto>{textoCorte(p0.cuadro)}</span>
+      </span>
+      <a class="btn btn-azul ver" data-enlace href={`/comunidad/${p0.slug}`}>Ver resumen completo</a>
+    </div>
+  </div>
+  <ul class="lista" aria-label="Comunidades en el mapa">
+    {puntos.map((p, i) => (
+      <li><button type="button" data-elegir={i} aria-pressed={i === 0 ? 'true' : 'false'}><span class="punto" style={`background:${colorPunto(p.cuadro)}`}></span>{p.nombre}</button></li>
+    ))}
+  </ul>
+  <script type="application/json" data-puntos set:html={JSON.stringify(puntos)} />
+</div>
+<script>
+  type Punto = { slug: string; nombre: string; lugar: string; lat: number | null; lng: number | null; foto: string | null; iniciales: string; color: string; claro: string; caja: string; entro: string; pct: number; cuadro: boolean | null };
+  const textoCorte = (v: boolean | null) => v === null ? 'Todavía no hay cortes de caja' : v ? 'El último corte de caja cuadró' : 'El último corte de caja no cuadró';
+  const colorPunto = (v: boolean | null) => v === null ? '#7A8B96' : v ? '#2E8A6A' : '#B8661F';
+  const claseCorte = (v: boolean | null) => v === null ? 'chip chip-sin' : v ? 'chip chip-ok' : 'chip chip-pend';
+  const raiz = document.querySelector<HTMLElement>('[data-mapa]');
+  if (raiz) {
+    const puntos = JSON.parse(raiz.querySelector('[data-puntos]')!.textContent || '[]') as Punto[];
+    const f = (k: string) => raiz.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
+    const host = raiz.querySelector<HTMLElement>('[data-host]')!;
+    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('[data-elegir]')];
+    let marcadores: any[] = [];
+    let L: any = null;
+
+    const pinHtml = (color: string, grande: boolean) => {
+      const w = grande ? 40 : 30, h = grande ? 52 : 38;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 28 36"><path d="M14 35 C14 35 2 21 2 13 a12 12 0 0 1 24 0 C26 21 14 35 14 35 z" fill="${color}" stroke="#fff" stroke-width="2.5"/><circle cx="14" cy="13" r="4.5" fill="#fff"/></svg>`;
+    };
+    const icono = (p: Punto, on: boolean) => L.divIcon({
+      className: 'pin-sinagua', html: pinHtml(on ? '#0B6E99' : colorPunto(p.cuadro), on),
+      iconSize: on ? [40, 52] : [30, 38], iconAnchor: on ? [20, 52] : [15, 38],
+    });
+    const imagen = (p: Punto) => {
+      const cont = raiz.querySelector<HTMLElement>('[data-imagen] .img-com')!;
+      cont.style.setProperty('--c1', p.color);
+      cont.style.setProperty('--c2', p.claro);
+      cont.replaceChildren();
+      if (p.foto) {
+        const img = document.createElement('img');
+        img.src = p.foto; img.alt = `Foto que compartió el comité de ${p.nombre}`; img.className = 'foto';
+        img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+        cont.append(img);
+      } else {
+        const ini = document.createElement('span');
+        ini.textContent = p.iniciales;
+        ini.setAttribute('aria-hidden', 'true');
+        ini.style.cssText = 'font-family:var(--titulo);font-weight:700;font-size:56px;letter-spacing:2px;color:rgba(255,255,255,.92)';
+        cont.append(ini);
+      }
+    };
+    const elegir = (i: number, mover = false) => {
+      const p = puntos[i];
+      f('nombre').textContent = p.nombre;
+      f('lugar').textContent = p.lugar;
+      f('caja').textContent = p.caja;
+      f('entro').textContent = p.entro;
+      f('pct').textContent = p.pct + '%';
+      raiz.querySelector<HTMLElement>('[data-barra]')!.style.width = p.pct + '%';
+      const est = raiz.querySelector<HTMLElement>('[data-estado]')!;
+      est.className = claseCorte(p.cuadro);
+      est.querySelector<HTMLElement>('[data-estado-texto]')!.textContent = textoCorte(p.cuadro);
+      raiz.querySelector<HTMLAnchorElement>('[data-enlace]')!.href = `/comunidad/${p.slug}`;
+      imagen(p);
+      botones.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+      if (L) {
+        marcadores.forEach((m, j) => { if (m) { m.setIcon(icono(puntos[j], j === i)); m.setZIndexOffset(j === i ? 1000 : 0); } });
+        if (mover) marcadores[i]?.getElement()?.focus?.();
+      }
+    };
+    botones.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
+
+    const iniciar = async () => {
+      const mod = await import('leaflet');
+      await import('leaflet/dist/leaflet.css');
+      L = (mod as any).default ?? mod;
+      const mapa = L.map(host, { scrollWheelZoom: false, attributionControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(mapa);
+      // Solo las comunidades que pusieron su ubicación llevan pin; las demás están en la lista.
+      marcadores = puntos.map((p, i) => p.lat === null || p.lng === null ? null
+        : L.marker([p.lat, p.lng], { icon: icono(p, i === 0), title: p.nombre, keyboard: true, alt: p.nombre }).addTo(mapa).on('click', () => elegir(i)));
+      const conPin = puntos.filter((p) => p.lat !== null && p.lng !== null).map((p) => [p.lat, p.lng]);
+      if (conPin.length > 0) mapa.fitBounds(L.latLngBounds(conPin), { padding: [40, 40], maxZoom: 13 });
+      else mapa.setView([21.0, -100.8], 8); // Guanajuato
+      raiz.querySelector<HTMLElement>('[data-cargando]')!.hidden = true;
+    };
+    const obs = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) { obs.disconnect(); iniciar().catch(() => { raiz.querySelector<HTMLElement>('[data-cargando]')!.textContent = 'No se pudo cargar el mapa. Usa la lista de abajo.'; }); }
+    }, { rootMargin: '200px' });
+    obs.observe(host);
+  }
+</script>
+<style>
+  .explora { display: grid; grid-template-columns: 1.5fr 1fr; border-radius: 28px; overflow: hidden; border: 1px solid var(--linea); background: #fff; }
+  .lienzo { position: relative; min-height: 460px; background: #EEF2EA; }
+  .leaflet-host { position: absolute; inset: 0; z-index: 0; }
+  .cargando { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--suave); }
+  .cargando[hidden] { display: none; }
+  .panel { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--linea); }
+  .panel-in { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .nom { display: block; font-family: var(--titulo); font-size: 24px; }
+  .lug { color: var(--suave); font-size: 15px; }
+  .cifras { display: flex; gap: 28px; flex-wrap: wrap; }
+  .cifras span { display: flex; flex-direction: column; }
+  .cifras small { font-size: 13px; color: var(--suave); }
+  .cifras b { font-family: var(--titulo); font-size: 28px; font-weight: 600; }
+  .azul { color: var(--azul); }
+  .fila { display: flex; justify-content: space-between; font-size: 15px; }
+  .barra { height: 10px; background: #E3EAEF; border-radius: 99px; margin-top: 6px; }
+  .barra div { height: 10px; background: var(--azul); border-radius: 99px; transition: width .3s; }
+  [data-estado] { align-self: flex-start; }
+  .ver { margin-top: auto; }
+  .lista { grid-column: 1 / -1; list-style: none; margin: 0; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--linea); background: var(--fondo); }
+  .lista button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; font: inherit; font-size: 15px; color: var(--tinta); cursor: pointer; }
+  .lista button[aria-pressed='true'] { border-color: var(--azul); background: var(--azul-claro); font-weight: 700; }
+  .punto { width: 10px; height: 10px; border-radius: 99px; }
+  :global(.pin-sinagua) { background: none; border: 0; }
+  @media (max-width: 900px) {
+    .explora { grid-template-columns: 1fr; }
+    .lienzo { min-height: 300px; }
+    .panel { border-left: 0; border-top: 1px solid var(--linea); }
+  }
+</style>

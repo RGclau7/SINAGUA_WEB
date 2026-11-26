@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página no encontrada · SINAGUA" pedirTerminos={false}>
+  <section class="wrap nf">
+    <h1>No encontramos esta página</h1>
+    <p>Puede que la comunidad haya cambiado de nombre o que su comité ya no publique su información.</p>
+    <a class="btn btn-azul" href="/">Buscar mi comunidad</a>
+  </section>
+</Base>
+<style>
+  .nf { padding-top: 96px; padding-bottom: 96px; display: grid; gap: 16px; justify-items: start; }
+  .nf h1 { font-size: clamp(30px, 4vw, 42px); }
+  .nf p { color: var(--texto); max-width: 36em; }
+</style>

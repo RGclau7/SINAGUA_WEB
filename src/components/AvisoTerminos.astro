@@ -1,0 +1,67 @@
+---
+// Ventana para aceptar Términos y Aviso de privacidad antes de consultar.
+// La aceptación se guarda solo en el navegador de la persona (no se envía a ningún servidor).
+import Icono from './Icono.astro';
+---
+<dialog id="aviso-terminos" class="aviso" aria-labelledby="aviso-tit" aria-describedby="aviso-sub">
+  <form method="dialog" class="aviso-in">
+    <div class="textos">
+      <h2 id="aviso-tit">Antes de consultar</h2>
+      <p id="aviso-sub">SINAGUA muestra las cuentas del pozo de cada comunidad sin exponer a nadie.</p>
+    </div>
+    <ul class="puntos">
+      <li><span class="ico"><Icono nombre="persona-no" tam={20} /></span><span><strong>No pedimos datos.</strong> Consultar no requiere nombre, correo ni teléfono.</span></li>
+      <li><span class="ico"><Icono nombre="candado" tam={20} /></span><span><strong>No publicamos personas.</strong> Solo cifras totales que publica el comité de cada comunidad.</span></li>
+      <li><span class="ico"><Icono nombre="documento" tam={20} /></span><span><strong>Es informativo.</strong> No sustituye recibos ni actas oficiales.</span></li>
+    </ul>
+    <label class="casilla">
+      <input type="checkbox" id="aviso-check" />
+      <span>He leído y acepto los <a href="/terminos" target="_blank" rel="noopener">Términos y condiciones</a> y el <a href="/privacidad" target="_blank" rel="noopener">Aviso de privacidad</a>.</span>
+    </label>
+    <button class="btn btn-azul" id="aviso-ok" value="ok" disabled>Aceptar y continuar</button>
+    <p class="pie">Tu aceptación se guarda solo en este navegador.</p>
+  </form>
+</dialog>
+<script>
+  const CLAVE = 'sinagua-terminos';
+  const VERSION = 'v1'; // súbela si cambian los términos para pedir aceptarlos otra vez
+  const dlg = document.getElementById('aviso-terminos') as HTMLDialogElement | null;
+  const chk = document.getElementById('aviso-check') as HTMLInputElement | null;
+  const ok = document.getElementById('aviso-ok') as HTMLButtonElement | null;
+  let aceptado = false;
+  try { aceptado = localStorage.getItem(CLAVE) === VERSION; } catch { /* navegación privada */ }
+  if (dlg && chk && ok && !aceptado) {
+    dlg.showModal();
+    chk.addEventListener('change', () => { ok.disabled = !chk.checked; });
+    dlg.addEventListener('cancel', (e) => e.preventDefault()); // no se cierra con Esc sin aceptar
+    ok.addEventListener('click', () => {
+      if (!chk.checked) return;
+      try { localStorage.setItem(CLAVE, VERSION); } catch { /* sin almacenamiento: se pedirá otra vez */ }
+    });
+  }
+</script>
+<style>
+  .aviso { border: 0; border-radius: 22px; padding: 0; max-width: 520px; width: calc(100% - 32px); box-shadow: 0 28px 70px rgba(15, 37, 51, .3); color: var(--tinta); overflow: hidden; }
+  .aviso::backdrop { background: rgba(10, 74, 104, .55); backdrop-filter: blur(3px); }
+  .aviso-in { padding: 32px 0 24px; display: flex; flex-direction: column; gap: 18px; }
+  .textos, .puntos, .casilla, .btn, .pie { margin-left: 32px; margin-right: 32px; }
+  .textos { display: grid; gap: 6px; }
+  h2 { font-size: 26px; text-wrap: balance; }
+  .textos p { color: var(--texto); }
+  .puntos { list-style: none; padding: 0; display: grid; gap: 12px; margin-top: 0; margin-bottom: 0; }
+  .puntos li { display: flex; gap: 14px; align-items: flex-start; color: var(--texto); font-size: 16px; line-height: 1.45; }
+  .puntos strong { color: var(--tinta); }
+  .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--azul-claro); color: var(--azul); display: grid; place-items: center; flex: none; }
+  .casilla { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; min-height: 44px; background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; font-size: 16px; transition: border-color .15s, background .15s; }
+  .casilla:has(input:checked) { border-color: #9CCBE0; background: var(--azul-claro); }
+  .casilla input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--azul); flex: none; }
+  .btn { min-height: 54px; font-size: 17px; }
+  .btn:disabled { background: var(--linea); color: var(--suave); cursor: not-allowed; }
+  .pie { font-size: 13px; color: var(--suave); text-align: center; margin-top: -8px; }
+  @media (max-width: 600px) {
+    .aviso { margin: auto 0 0; width: 100%; max-width: none; border-radius: 24px 24px 0 0; }
+      .textos, .puntos, .casilla, .btn, .pie { margin-left: 20px; margin-right: 20px; }
+    h2 { font-size: 23px; }
+    .puntos li { font-size: 15px; }
+  }
+</style>

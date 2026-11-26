@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import ImagenComunidad from '../../components/ImagenComunidad.astro';
+import Icono from '../../components/Icono.astro';
+// Solo en desarrollo: cuando cambia la lista de comunidades publicadas se actualiza este archivo
+// (ver integrations/rutas-vivas.mjs) y Astro vuelve a calcular las páginas de cada comunidad.
+import rutasDev from '../../data/rutas-dev.json';
+void rutasDev;
+import { cargarDatos, pesos, pct, periodo, gastoMes, mesCorto, mesLargo, fechaLarga, type Comunidad, lugar } from '../../lib/datos';
+
+export async function getStaticPaths() {
+  const { comunidades } = await cargarDatos();
+  return comunidades.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+interface Props { c: Comunidad }
+const datos = await cargarDatos();
+// Se toma de los datos recién leídos (no de getStaticPaths), para que con "npm run dev" se vea
+// al momento la foto o los números que el comité acaba de cambiar.
+const c = datos.comunidades.find((x) => x.slug === Astro.props.c.slug) ?? Astro.props.c;
+const porcentaje = pct(c);
+const periodos = [3, 6, 12].map((n) => periodo(c, n));
+const ANCHO = 600, ALTO = 200;
+function barras(p: ReturnType<typeof periodo>) {
+  const max = Math.max(...p.meses.map((m) => Math.max(m.entro, gastoMes(m))), 1);
+  const paso = ANCHO / p.meses.length;
+  const b = Math.min(28, paso / 3);
+  return p.meses.map((m, i) => {
+    const he = (m.entro / max) * (ALTO - 10), hg = (gastoMes(m) / max) * (ALTO - 10);
+    const x = i * paso + paso / 2;
+    return { x, b, he, hg, etq: mesCorto(m.mes), entro: m.entro, gasto: gastoMes(m) };
+  });
+}
+---
+<Base titulo={`${c.nombre} · Cuentas del pozo · SINAGUA`} descripcion={`Resumen público de las cuentas del pozo de ${c.nombre}${c.municipio ? `, ${c.municipio}` : ''}: lo que entró, lo que se gastó y lo que hay en caja.`}>
+  <section class="cab">
+    <div class="wrap cab-grid">
+      <div class="cab-txt">
+        <a class="volver" href="/#mapa">Buscar otra comunidad</a>
+        <h1>{c.nombre}</h1>
+        <p class="lugar">{lugar(c)} · Actualizado {fechaLarga(datos.actualizado)}</p>
+        <p class="publica">Información publicada por el Comité del Agua de {c.nombre}</p>
+        {datos.ejemplo && <p class="aviso-ej">Estos son datos de ejemplo.</p>}
+        <div class="periodos" role="group" aria-label="Periodo">
+          {periodos.map((p) => <button type="button" data-n={p.n} aria-pressed={p.n === 6 ? 'true' : 'false'}>{p.n} meses</button>)}
+        </div>
+      </div>
+      <div class="cab-img"><ImagenComunidad c={c} alto={220} /></div>
+    </div>
+  </section>
+
+  <div class="wrap cuerpo">
+    {periodos.map((p) => {
+      const bs = barras(p);
+      const maxC = p.conceptos[0]?.monto ?? 1;
+      return (
+        <section class="bloque" data-periodo={p.n} hidden={p.n !== 6}>
+          <h2 class="oculto">Resumen de los últimos {p.n} meses</h2>
+          <p class="rango">De {p.desde && mesLargo(p.desde)} a {p.hasta && mesLargo(p.hasta)}</p>
+          <p class="cuadre">Al empezar el periodo había {pesos(c.caja - (p.entro - p.gasto))} en caja. Más lo que entró ({pesos(p.entro)}), menos lo que se gastó ({pesos(p.gasto)}), da lo que hay hoy: <strong>{pesos(c.caja)}</strong>.</p>
+          <div class="cifras">
+            <div class="caja"><span>Hay en caja hoy</span><strong>{pesos(c.caja)}</strong></div>
+            <div><span>Entró</span><strong>{pesos(p.entro)}</strong></div>
+            <div><span>Se gastó</span><strong>{pesos(p.gasto)}</strong></div>
+          </div>
+
+          <div class="estado">
+            <div class="corriente">
+              <div class="fila"><span>Familias al corriente</span><strong>{porcentaje}%</strong></div>
+              <div class="barra"><div style={`width:${porcentaje}%`}></div></div>
+            </div>
+            {c.ultimoCorte ? (
+              <div class={`corte ${c.ultimoCorte.cuadro ? 'si' : 'no'}`}>
+                <span class="icono-corte"><Icono nombre={c.ultimoCorte.cuadro ? 'escudo-ok' : 'alerta'} tam={22} /></span>
+                <span><strong>El último corte de caja {c.ultimoCorte.cuadro ? 'cuadró' : 'no cuadró'}</strong><small>{fechaLarga(c.ultimoCorte.fecha)}</small></span>
+              </div>
+            ) : (
+              <div class="corte">
+                <span class="icono-corte"><Icono nombre="balanza" tam={22} /></span>
+                <span><strong>Todavía no hay cortes de caja</strong><small>Aparecerá aquí cuando el comité haga el primero</small></span>
+              </div>
+            )}
+          </div>
+
+          <div class="dos">
+            <div>
+              <h3>Cada mes</h3>
+              <svg class="grafica" viewBox={`0 0 ${ANCHO} ${ALTO + 28}`} role="img" aria-label={`Barras por mes de lo que entró y se gastó en los últimos ${p.n} meses`}>
+                <line x1="0" x2={ANCHO} y1={ALTO} y2={ALTO} stroke="#B9CCD7" />
+                {bs.map((m) => (
+                  <g>
+                    <rect x={m.x - m.b - 1.5} y={ALTO - m.he} width={m.b} height={m.he} rx="3" fill="#0B6E99"><title>{m.etq}: entró {pesos(m.entro)}</title></rect>
+                    <rect x={m.x + 1.5} y={ALTO - m.hg} width={m.b} height={m.hg} rx="3" fill="#E39B3B"><title>{m.etq}: se gastó {pesos(m.gasto)}</title></rect>
+                    <text x={m.x} y={ALTO + 20} text-anchor="middle" font-size="15" fill="#4A6070">{m.etq}</text>
+                  </g>
+                ))}
+              </svg>
+              <p class="leyenda"><span class="l-azul">Entró</span><span class="l-ambar">Se gastó</span></p>
+            </div>
+            <div>
+              <h3>En qué se gastó</h3>
+              {p.conceptos.length === 0 ? <p class="suave">No hubo gastos en este periodo.</p> : (
+                <ul class="conceptos">
+                  {p.conceptos.map((g) => (
+                    <li>
+                      <div class="fila"><span>{g.concepto}</span><strong>{pesos(g.monto)}</strong></div>
+                      <div class="barra ambar"><div style={`width:${Math.max(3, Math.round((g.monto / maxC) * 100))}%`}></div></div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    })}
+
+    <p class="dudas">¿Dudas sobre estas cuentas? Pregunta en la asamblea o al comité del agua de tu comunidad. Esta información es solo informativa y no sustituye recibos ni actas oficiales.</p>
+  </div>
+</Base>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('.periodos button');
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    document.querySelectorAll<HTMLElement>('[data-periodo]').forEach((s) => { s.hidden = s.dataset.periodo !== b.dataset.n; });
+  }));
+</script>
+
+<style>
+  .cab { background: var(--fondo); padding: 32px 0 40px; border-bottom: 1px solid var(--linea); }
+  .cab-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .volver { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+  h1 { font-size: clamp(32px, 4vw, 46px); }
+  .lugar { color: var(--suave); margin-top: 6px; }
+  .publica { color: var(--texto); font-size: 15px; margin-top: 2px; }
+  .aviso-ej { display: inline-block; margin-top: 10px; background: #FFF1D6; color: #7A4A00; font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+  .periodos { display: flex; gap: 4px; background: #E6EEF3; border-radius: 12px; padding: 4px; margin-top: 20px; max-width: 420px; }
+  .periodos button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--suave); font: inherit; cursor: pointer; }
+  .periodos button[aria-pressed='true'] { background: #fff; color: var(--tinta); font-weight: 700; box-shadow: 0 1px 2px rgba(15,37,51,.12); }
+  .cab-img { border-radius: 20px; overflow: hidden; }
+
+  .cuerpo { padding-top: 32px; padding-bottom: 64px; }
+  .rango { color: var(--suave); font-size: 15px; }
+  .cuadre { color: var(--texto); font-size: 15px; margin: 4px 0 16px; }
+  .cifras { display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-bottom: 1px solid var(--linea); }
+  .cifras > div { padding: 8px 24px 24px; display: flex; flex-direction: column; }
+  .cifras > div + div { border-left: 1px solid var(--linea); }
+  .cifras > div:first-child { padding-left: 0; }
+  .cifras span { color: var(--suave); font-size: 15px; }
+  .cifras strong { font-family: var(--titulo); font-size: clamp(26px, 3vw, 34px); }
+  .cifras .caja strong { color: var(--azul); font-size: clamp(32px, 4vw, 44px); }
+
+  .estado { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--linea); align-items: center; }
+  .fila { display: flex; justify-content: space-between; gap: 12px; }
+  .barra { height: 10px; background: #E3EAEF; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+  .barra > div { height: 100%; background: var(--azul); border-radius: 99px; }
+  .barra.ambar { background: #F5EFE6; height: 8px; }
+  .barra.ambar > div { background: #E39B3B; }
+  .corte { display: flex; gap: 12px; align-items: center; }
+  .corte .icono-corte { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; flex: none; }
+  .corte.si .icono-corte { background: var(--verde-claro); color: var(--verde-osc); }
+  .corte.no .icono-corte { background: #FFF1D6; color: #7A4A00; }
+  .corte small { display: block; color: var(--suave); }
+
+  .dos { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding-top: 32px; }
+  h3 { font-size: 20px; margin-bottom: 16px; }
+  .grafica { width: 100%; height: auto; display: block; }
+  .leyenda { display: flex; gap: 18px; font-size: 14px; color: var(--suave); margin-top: 8px; }
+  .leyenda span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  .l-azul::before { background: #0B6E99; }
+  .l-ambar::before { background: #E39B3B; }
+  .conceptos { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .suave { color: var(--suave); }
+  .dudas { margin-top: 48px; padding: 16px 0 0; border-top: 1px solid var(--linea); color: var(--texto); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .cab-grid, .dos, .estado { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .cab-img { order: -1; }
+  }
+  @media (max-width: 600px) {
+    .cifras { grid-template-columns: 1fr 1fr; }
+    .cifras .caja { grid-column: 1 / -1; padding-left: 0; border-bottom: 1px solid var(--linea); margin-bottom: 12px; }
+    .cifras > div:nth-child(2) { padding-left: 0; border-left: 0; }
+    .cifras > div { padding: 8px 12px 16px; }
+  }
+</style>

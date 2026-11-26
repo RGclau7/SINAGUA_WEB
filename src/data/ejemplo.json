@@ -1,0 +1,756 @@
+{
+  "actualizado": "2026-11-16",
+  "ejemplo": true,
+  "comunidades": [
+    {
+      "slug": "san-isidro",
+      "nombre": "San Isidro",
+      "municipio": "Dolores Hidalgo",
+      "estado": "Guanajuato",
+      "lat": 21.1712,
+      "lng": -100.9065,
+      "foto": null,
+      "caja": 70500,
+      "familias": 42,
+      "alCorriente": 36,
+      "ultimoCorte": {
+        "fecha": "2026-10-31",
+        "cuadro": true
+      },
+      "meses": [
+        {
+          "mes": "2025-12",
+          "entro": 7000,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1600
+            }
+          ]
+        },
+        {
+          "mes": "2026-01",
+          "entro": 7200,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1500
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 900
+            }
+          ]
+        },
+        {
+          "mes": "2026-02",
+          "entro": 7600,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1500
+            }
+          ]
+        },
+        {
+          "mes": "2026-03",
+          "entro": 7400,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1700
+            }
+          ]
+        },
+        {
+          "mes": "2026-04",
+          "entro": 7300,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1600
+            },
+            {
+              "concepto": "Reparaciones",
+              "monto": 3600
+            }
+          ]
+        },
+        {
+          "mes": "2026-05",
+          "entro": 7500,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1600
+            }
+          ]
+        },
+        {
+          "mes": "2026-06",
+          "entro": 7500,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1800
+            }
+          ]
+        },
+        {
+          "mes": "2026-07",
+          "entro": 8500,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1900
+            }
+          ]
+        },
+        {
+          "mes": "2026-08",
+          "entro": 7800,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1750
+            }
+          ]
+        },
+        {
+          "mes": "2026-09",
+          "entro": 9000,
+          "gastos": [
+            {
+              "concepto": "Reparaciones",
+              "monto": 3200
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 650
+            }
+          ]
+        },
+        {
+          "mes": "2026-10",
+          "entro": 8800,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1200
+            }
+          ]
+        },
+        {
+          "mes": "2026-11",
+          "entro": 5900,
+          "gastos": [
+            {
+              "concepto": "Limpieza de baños",
+              "monto": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "el-salto",
+      "nombre": "El Salto",
+      "municipio": "San Miguel de Allende",
+      "estado": "Guanajuato",
+      "lat": 20.9402,
+      "lng": -100.7712,
+      "foto": "/img/comunidad.webp",
+      "caja": 47250,
+      "familias": 30,
+      "alCorriente": 27,
+      "ultimoCorte": {
+        "fecha": "2026-10-30",
+        "cuadro": true
+      },
+      "meses": [
+        {
+          "mes": "2025-12",
+          "entro": 4750,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1300
+            }
+          ]
+        },
+        {
+          "mes": "2026-01",
+          "entro": 4900,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1200
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 500
+            }
+          ]
+        },
+        {
+          "mes": "2026-02",
+          "entro": 5150,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 850
+            }
+          ]
+        },
+        {
+          "mes": "2026-03",
+          "entro": 5050,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1300
+            }
+          ]
+        },
+        {
+          "mes": "2026-04",
+          "entro": 4950,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1200
+            },
+            {
+              "concepto": "Reparaciones",
+              "monto": 2600
+            }
+          ]
+        },
+        {
+          "mes": "2026-05",
+          "entro": 5100,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1000
+            }
+          ]
+        },
+        {
+          "mes": "2026-06",
+          "entro": 5100,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1300
+            }
+          ]
+        },
+        {
+          "mes": "2026-07",
+          "entro": 5800,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1350
+            }
+          ]
+        },
+        {
+          "mes": "2026-08",
+          "entro": 5300,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1250
+            }
+          ]
+        },
+        {
+          "mes": "2026-09",
+          "entro": 6100,
+          "gastos": [
+            {
+              "concepto": "Reparaciones",
+              "monto": 1900
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 450
+            }
+          ]
+        },
+        {
+          "mes": "2026-10",
+          "entro": 6000,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 800
+            }
+          ]
+        },
+        {
+          "mes": "2026-11",
+          "entro": 4000,
+          "gastos": [
+            {
+              "concepto": "Limpieza de baños",
+              "monto": 750
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "la-canada",
+      "nombre": "La Cañada",
+      "municipio": "Dolores Hidalgo",
+      "estado": "Guanajuato",
+      "lat": 21.2104,
+      "lng": -100.9551,
+      "foto": null,
+      "caja": 33250,
+      "familias": 25,
+      "alCorriente": 18,
+      "ultimoCorte": {
+        "fecha": "2026-09-15",
+        "cuadro": false
+      },
+      "meses": [
+        {
+          "mes": "2025-12",
+          "entro": 3350,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 700
+            }
+          ]
+        },
+        {
+          "mes": "2026-01",
+          "entro": 3450,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 750
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 400
+            }
+          ]
+        },
+        {
+          "mes": "2026-02",
+          "entro": 3650,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 750
+            }
+          ]
+        },
+        {
+          "mes": "2026-03",
+          "entro": 3550,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 850
+            }
+          ]
+        },
+        {
+          "mes": "2026-04",
+          "entro": 3500,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 650
+            },
+            {
+              "concepto": "Reparaciones",
+              "monto": 1400
+            }
+          ]
+        },
+        {
+          "mes": "2026-05",
+          "entro": 3600,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 850
+            }
+          ]
+        },
+        {
+          "mes": "2026-06",
+          "entro": 3600,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 800
+            }
+          ]
+        },
+        {
+          "mes": "2026-07",
+          "entro": 4100,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 800
+            }
+          ]
+        },
+        {
+          "mes": "2026-08",
+          "entro": 3750,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1000
+            }
+          ]
+        },
+        {
+          "mes": "2026-09",
+          "entro": 4300,
+          "gastos": [
+            {
+              "concepto": "Reparaciones",
+              "monto": 1500
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 350
+            }
+          ]
+        },
+        {
+          "mes": "2026-10",
+          "entro": 4200,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 550
+            }
+          ]
+        },
+        {
+          "mes": "2026-11",
+          "entro": 2850,
+          "gastos": [
+            {
+              "concepto": "Limpieza de baños",
+              "monto": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rancho-viejo",
+      "nombre": "Rancho Viejo",
+      "municipio": "San Felipe",
+      "estado": "Guanajuato",
+      "lat": 21.4512,
+      "lng": -101.1789,
+      "foto": null,
+      "caja": 53800,
+      "familias": 35,
+      "alCorriente": 28,
+      "ultimoCorte": {
+        "fecha": "2026-10-31",
+        "cuadro": true
+      },
+      "meses": [
+        {
+          "mes": "2025-12",
+          "entro": 5250,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1050
+            }
+          ]
+        },
+        {
+          "mes": "2026-01",
+          "entro": 5400,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 950
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 650
+            }
+          ]
+        },
+        {
+          "mes": "2026-02",
+          "entro": 5700,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 950
+            }
+          ]
+        },
+        {
+          "mes": "2026-03",
+          "entro": 5550,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1050
+            }
+          ]
+        },
+        {
+          "mes": "2026-04",
+          "entro": 5500,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1150
+            },
+            {
+              "concepto": "Reparaciones",
+              "monto": 3150
+            }
+          ]
+        },
+        {
+          "mes": "2026-05",
+          "entro": 5600,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1350
+            }
+          ]
+        },
+        {
+          "mes": "2026-06",
+          "entro": 5600,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1500
+            }
+          ]
+        },
+        {
+          "mes": "2026-07",
+          "entro": 6400,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1250
+            }
+          ]
+        },
+        {
+          "mes": "2026-08",
+          "entro": 5850,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1350
+            }
+          ]
+        },
+        {
+          "mes": "2026-09",
+          "entro": 6750,
+          "gastos": [
+            {
+              "concepto": "Reparaciones",
+              "monto": 2200
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 400
+            }
+          ]
+        },
+        {
+          "mes": "2026-10",
+          "entro": 6600,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 750
+            }
+          ]
+        },
+        {
+          "mes": "2026-11",
+          "entro": 4400,
+          "gastos": [
+            {
+              "concepto": "Limpieza de baños",
+              "monto": 650
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "los-pinos",
+      "nombre": "Los Pinos",
+      "municipio": "Dolores Hidalgo",
+      "estado": "Guanajuato",
+      "lat": 21.1291,
+      "lng": -100.8803,
+      "foto": null,
+      "caja": 38250,
+      "familias": 28,
+      "alCorriente": 25,
+      "ultimoCorte": {
+        "fecha": "2026-10-01",
+        "cuadro": true
+      },
+      "meses": [
+        {
+          "mes": "2025-12",
+          "entro": 3850,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 900
+            }
+          ]
+        },
+        {
+          "mes": "2026-01",
+          "entro": 3950,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 900
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 550
+            }
+          ]
+        },
+        {
+          "mes": "2026-02",
+          "entro": 4200,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 950
+            }
+          ]
+        },
+        {
+          "mes": "2026-03",
+          "entro": 4050,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1000
+            }
+          ]
+        },
+        {
+          "mes": "2026-04",
+          "entro": 4000,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1050
+            },
+            {
+              "concepto": "Reparaciones",
+              "monto": 1600
+            }
+          ]
+        },
+        {
+          "mes": "2026-05",
+          "entro": 4100,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 850
+            }
+          ]
+        },
+        {
+          "mes": "2026-06",
+          "entro": 4100,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1150
+            }
+          ]
+        },
+        {
+          "mes": "2026-07",
+          "entro": 4700,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1100
+            }
+          ]
+        },
+        {
+          "mes": "2026-08",
+          "entro": 4300,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 1100
+            }
+          ]
+        },
+        {
+          "mes": "2026-09",
+          "entro": 4950,
+          "gastos": [
+            {
+              "concepto": "Reparaciones",
+              "monto": 1500
+            },
+            {
+              "concepto": "Cloro para el tanque",
+              "monto": 350
+            }
+          ]
+        },
+        {
+          "mes": "2026-10",
+          "entro": 4850,
+          "gastos": [
+            {
+              "concepto": "Luz de la bomba",
+              "monto": 600
+            }
+          ]
+        },
+        {
+          "mes": "2026-11",
+          "entro": 3250,
+          "gastos": [
+            {
+              "concepto": "Limpieza de baños",
+              "monto": 550
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

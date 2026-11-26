@@ -1,0 +1,19 @@
+---
+// Foto que subió el comité; si no hay, un color fijo con las iniciales de la comunidad.
+import { portada, type Comunidad } from '../lib/datos';
+interface Props { c: Comunidad; alto?: number }
+const { c, alto = 170 } = Astro.props;
+const p = portada(c.nombre);
+---
+<div class="img-com" style={`height:${alto}px;--c1:${p.color};--c2:${p.claro}`}>
+  {c.foto ? (
+    <img src={c.foto} alt={`Foto que compartió el comité de ${c.nombre}`} loading="lazy" decoding="async" class="foto" />
+  ) : (
+    <span class="iniciales" aria-hidden="true">{p.iniciales}</span>
+  )}
+</div>
+<style>
+  .img-com { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--c1), var(--c2)); display: flex; align-items: center; justify-content: center; }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .iniciales { font-family: var(--titulo); font-weight: 700; font-size: 56px; letter-spacing: 2px; color: rgba(255,255,255,.92); }
+</style>

@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import AvisoTerminos from '../components/AvisoTerminos.astro';
+interface Props { titulo: string; descripcion?: string; pedirTerminos?: boolean; enInicio?: boolean }
+const {
+  titulo,
+  descripcion = 'Consulta cuánto se cobró, en qué se gastó y cuánto hay en la caja del pozo de tu comunidad. Información pública y sin datos personales.',
+  pedirTerminos = true,
+  enInicio = false,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#0A4A68" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content="/img/portada.webp" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Encabezado enInicio={enInicio} />
+    <main id="contenido"><slot /></main>
+    <Pie />
+    {pedirTerminos && <AvisoTerminos />}
+  </body>
+</html>
+<style is:global>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  .saltar { position: absolute; left: -9999px; top: 8px; background: #fff; padding: 8px 12px; border-radius: 8px; z-index: 10; }
+  .saltar:focus { left: 8px; }
+</style>

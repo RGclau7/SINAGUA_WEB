@@ -1,0 +1,229 @@
+---
+// Portada: foto de la comunidad a todo lo ancho con el buscador encima, y secciones limpias con
+// mucho aire. Las secciones aparecen suavemente al bajar (si la persona no pidió menos movimiento).
+import Base from '../layouts/Base.astro';
+import Buscador from '../components/Buscador.astro';
+import MapaComunidades from '../components/MapaComunidades.astro';
+import { cargarDatos } from '../lib/datos';
+const datos = await cargarDatos();
+const comunidades = datos.comunidades;
+const hay = comunidades.length > 0;
+const sugeridas = comunidades.slice(0, 3).map((c) => ({ slug: c.slug, nombre: c.nombre }));
+const preguntas = [
+  ['¿Quién publica esta información?', 'El comité del agua de cada comunidad, desde el sistema SINAGUA. Cada comité decide si su comunidad aparece en esta página.'],
+  ['¿Puedo ver si una familia debe?', 'No. Por protección de datos personales solo se muestran totales. Para saber tu propio adeudo, acude con el comité de tu comunidad.'],
+  ['¿Esta información sirve como comprobante?', 'No. Es informativa. Los recibos y actas oficiales los entrega el comité.'],
+  ['Mi comunidad no aparece, ¿qué hago?', 'Puede que su comité todavía no use SINAGUA o no haya publicado su información. Pregunta en tu asamblea.'],
+];
+---
+<Base titulo="SINAGUA · Cuentas claras del pozo comunitario" enInicio>
+  <section class="hero">
+    <picture class="hero-foto">
+      <source media="(max-width: 600px)" srcset="/img/comunidad-560.webp" />
+      <img src="/img/comunidad.webp" alt="" width="960" height="640" fetchpriority="high" />
+    </picture>
+    <div class="wrap hero-in">
+      <p class="kicker entra" style="--d: 0">Cuentas claras del pozo comunitario</p>
+      <h1 class="entra" style="--d: 1">El agua es de todos. Las cuentas también.</h1>
+      <p class="bajada entra" style="--d: 2">Mira cuánto se cobró, en qué se gastó y cuánto queda en la caja del pozo de tu comunidad.</p>
+      <div class="entra" style="--d: 3"><Buscador sugeridas={sugeridas} /></div>
+      <ul class="sello entra" style="--d: 4" aria-label="Características">
+        <li>Sin registro</li><li>Sin costo</li><li>Sin datos personales</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ver" class="seccion">
+    <div class="wrap">
+      <div class="sec-cab" data-revelar>
+        <h2 class="h2">Todo lo importante, en un vistazo</h2>
+        <p>Cada comité publica sus totales desde SINAGUA. Tú solo buscas tu comunidad.</p>
+      </div>
+      <div class="tres">
+        <div data-revelar style="--d: 0"><span class="n">01</span><h3>Lo que entró y se gastó</h3><p>Cuotas, multas y cada gasto del pozo: luz de la bomba, reparaciones, cloro. Mes por mes.</p></div>
+        <div data-revelar style="--d: 1"><span class="n">02</span><h3>Lo que hay en caja</h3><p>El saldo del pozo al día, publicado por el comité de tu comunidad.</p></div>
+        <div data-revelar style="--d: 2"><span class="n">03</span><h3>Si las cuentas cuadran</h3><p>El resultado del último corte de caja, sin rodeos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa" class="seccion fondo">
+    <div class="wrap">
+      <div class="sec-cab" data-revelar>
+        <h2 class="h2">Comunidades que ya publican sus cuentas</h2>
+        <p>{hay ? `Toca un punto del mapa o un nombre de la lista${datos.ejemplo ? ' · datos de ejemplo' : ''}.` : 'Todavía ninguna comunidad publica sus cuentas.'}</p>
+      </div>
+      {hay ? (
+        <div data-revelar><MapaComunidades comunidades={comunidades} /></div>
+      ) : (
+        <p class="vacio">Cuando un comité lo active desde SINAGUA, su comunidad aparecerá aquí.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="historia">
+    <div class="h-foto">
+      <img src="/img/portada.webp" srcset="/img/portada-560.webp 560w, /img/portada.webp 960w" sizes="(max-width: 900px) 100vw, 50vw" alt="Calle con casas de colores en una comunidad de Guanajuato" loading="lazy" decoding="async" width="960" height="640" />
+    </div>
+    <div class="h-txt" data-revelar>
+      <p class="kicker">Nuestra comunidad</p>
+      <h2>Cuando todos ven las cuentas, todos cuidan el agua.</h2>
+      <p>En muchas comunidades el pozo lo cuidan los propios vecinos: un comité que cobra la cuota, paga la luz de la bomba y repara las tuberías. SINAGUA les ayuda a mostrar ese trabajo con claridad, para que la confianza crezca.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="wrap priv">
+      <div data-revelar>
+        <h2 class="h2">Tu privacidad está protegida</h2>
+        <p class="sub">Solo cifras totales de la comunidad. Nadie puede ser identificado. Lee el <a href="/privacidad">aviso de privacidad</a>.</p>
+      </div>
+      <div class="priv-cols">
+        <div data-revelar style="--d: 1">
+          <h3>Lo que sí verás</h3>
+          <ul><li>Totales de lo que entró y se gastó</li><li>Saldo de la caja del pozo</li><li>Si los cortes de caja cuadran</li></ul>
+        </div>
+        <div data-revelar style="--d: 2" class="no">
+          <h3>Lo que nunca verás</h3>
+          <ul><li>Nombres de familias ni quién debe</li><li>Domicilios ni teléfonos</li><li>Datos del comité o de los cobradores</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="seccion fondo">
+    <div class="wrap faq-grid">
+      <h2 class="h2" data-revelar>Preguntas frecuentes</h2>
+      <div class="faq" data-revelar style="--d: 1">
+        {preguntas.map(([q, a]) => (
+          <details><summary>{q}<span class="mas" aria-hidden="true"></span></summary><p>{a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="wrap banda-in" data-revelar>
+      <div>
+        <h2>¿Qué es SINAGUA?</h2>
+        <p>El sistema que usan los comités del agua para llevar en orden los cobros, los gastos y los cortes de caja del pozo comunitario.</p>
+      </div>
+      <a class="btn btn-claro" href="/que-es">Conocer SINAGUA</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Aparición suave al bajar. Sin JS o con "menos movimiento", todo se ve desde el inicio.
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const piezas = document.querySelectorAll<HTMLElement>('[data-revelar]');
+  if (!quieto && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('revelar-listo');
+    const obs = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    piezas.forEach((p) => obs.observe(p));
+  }
+</script>
+
+<style>
+  /* ---------- Portada ---------- */
+  .hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; margin-top: -76px; padding-top: 76px; }
+  .hero-foto { position: absolute; inset: 0; }
+  .hero-foto img { width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; animation: acercar 22s ease-out both; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6, 22, 33, .88) 0%, rgba(6, 22, 33, .64) 46%, rgba(6, 22, 33, .18) 100%), linear-gradient(0deg, rgba(6, 22, 33, .55), transparent 40%); }
+  .hero-in { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 88px; display: grid; gap: 20px; }
+  .hero-in > * { max-width: 680px; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #A9D8EC; }
+  .hero h1 { font-size: clamp(38px, 5.6vw, 66px); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+  .bajada { font-size: 19px; color: rgba(255, 255, 255, .86); max-width: 46ch; line-height: 1.6; }
+  .sello { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; color: rgba(255, 255, 255, .78); }
+  .sello li { display: inline-flex; align-items: center; gap: 9px; }
+  .sello li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #A9D8EC; }
+
+  .entra { animation: subir .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--d, 0) * 110ms + 150ms); }
+  @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes acercar { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+  /* ---------- Secciones ---------- */
+  .seccion { padding: 104px 0; }
+  .fondo { background: var(--fondo); }
+  .h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
+  .sec-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; margin-bottom: 48px; }
+  .sec-cab .h2 { max-width: 18ch; }
+  .sec-cab p { color: var(--suave); max-width: 42ch; font-size: 17px; }
+  .sub { color: var(--suave); margin-top: 14px; font-size: 17px; }
+  .vacio { padding: 32px; border: 1px dashed var(--linea); border-radius: 18px; color: var(--suave); text-align: center; background: #fff; }
+
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .tres > div { display: grid; gap: 12px; align-content: start; border-top: 2px solid var(--tinta); padding-top: 22px; transition: border-color .3s; }
+  .tres > div:hover { border-color: var(--azul); }
+  .tres .n { font-size: 13px; font-weight: 700; color: var(--azul); letter-spacing: .08em; }
+  .tres h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+  .tres p { color: var(--suave); }
+
+  .historia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--tinta); color: #fff; }
+  .h-foto { overflow: hidden; min-height: 440px; }
+  .h-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+  .historia:hover .h-foto img { transform: scale(1.04); }
+  .h-txt { padding: 88px 72px; display: flex; flex-direction: column; gap: 20px; justify-content: center; max-width: 640px; }
+  .h-txt h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
+  .h-txt p:last-child { color: #C2D1DA; font-size: 17px; line-height: 1.7; }
+
+  .priv { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 72px; align-items: start; }
+  .priv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .priv-cols > div { border-top: 2px solid var(--verde); padding-top: 22px; display: grid; gap: 14px; align-content: start; }
+  .priv-cols > div.no { border-top-color: var(--rojo); }
+  .priv-cols h3 { font-size: 18px; font-weight: 700; }
+  .priv-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--texto); }
+  .priv-cols li { padding-left: 20px; position: relative; }
+  .priv-cols li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--verde); }
+  .priv-cols .no li::before { background: var(--rojo); }
+
+  .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 72px; align-items: start; }
+  .faq { border-top: 1px solid var(--linea); }
+  details { border-bottom: 1px solid var(--linea); }
+  summary { cursor: pointer; list-style: none; padding: 22px 48px 22px 0; font-weight: 700; font-size: 18px; position: relative; transition: color .2s; }
+  summary:hover { color: var(--azul); }
+  summary::-webkit-details-marker { display: none; }
+  .mas { position: absolute; right: 6px; top: 50%; width: 16px; height: 16px; margin-top: -8px; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .mas::before, .mas::after { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--azul); border-radius: 2px; }
+  .mas::after { transform: rotate(90deg); }
+  details[open] .mas { transform: rotate(45deg); }
+  details p { padding: 0 0 22px; color: var(--texto); max-width: 60ch; }
+  details[open] p { animation: subir .4s ease both; }
+
+  .banda { background: var(--azul-osc); color: #fff; padding: 72px 0; }
+  .banda-in { display: flex; gap: 24px 48px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .banda-in > div { flex: 1 1 420px; display: grid; gap: 10px; }
+  .banda h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -.02em; }
+  .banda p { color: #C2D6E2; font-size: 17px; max-width: 56ch; }
+  .btn-claro { background: #fff; color: var(--azul-osc); }
+  .btn-claro:hover { color: var(--azul-osc); }
+
+  /* ---------- Aparición al bajar ---------- */
+  :global(.revelar-listo) [data-revelar] { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 120ms); }
+  :global(.revelar-listo) [data-revelar].visto { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { min-height: 620px; }
+    .hero-in { padding-top: 48px; padding-bottom: 56px; }
+    .seccion { padding: 72px 0; }
+    .tres, .historia, .priv, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+    .tres { gap: 32px; }
+    .priv, .faq-grid { gap: 32px; }
+    .h-foto { min-height: 260px; max-height: 340px; }
+    .h-txt { padding: 56px 24px; }
+    .sec-cab { margin-bottom: 32px; }
+  }
+  @media (max-width: 600px) {
+    .priv-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .hero h1 { font-size: 36px; }
+    .bajada { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entra, .hero-foto img { animation: none; }
+  }
+</style>

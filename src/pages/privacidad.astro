@@ -1,0 +1,235 @@
+---
+// Aviso de privacidad con estilo "centro de privacidad": tres compromisos arriba, el texto legal
+// completo en secciones que se abren y cierran, y un panel para ejercer los derechos ARCO.
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+const CORREO = 'sinagua.pozo@gmail.com';
+---
+<Base titulo="Aviso de privacidad · SINAGUA" pedirTerminos={false}>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="vigente">Última actualización: 16 de noviembre de 2026 · versión 1.0</span>
+      <h1>Aviso de privacidad</h1>
+      <p>SINAGUA muestra las cuentas del pozo de cada comunidad sin exponer a nadie. Aquí está qué datos tocamos, para qué los usamos y cómo puedes pedir que se corrijan o se borren.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="compromisos">
+      <li><span class="ico"><Icono nombre="persona-no" tam={22} /></span><h2>No pedimos datos</h2><p>Consultar el sitio no requiere nombre, correo ni teléfono.</p></li>
+      <li><span class="ico"><Icono nombre="candado" tam={22} /></span><h2>No publicamos personas</h2><p>Solo cifras totales. Nunca nombres, adeudos ni domicilios.</p></li>
+      <li><span class="ico"><Icono nombre="escudo-ok" tam={22} /></span><h2>Solo datos técnicos</h2><p>IP y navegador, para que el sitio funcione y esté protegido.</p></li>
+    </ul>
+  </div>
+
+  <div class="wrap cuerpo">
+    <div class="secciones">
+      <div class="barra">
+        <p>Emitido conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y demás normativa aplicable en México.</p>
+        <button type="button" class="abrir-todo" id="abrir-todo" aria-pressed="false">Abrir todo</button>
+      </div>
+
+      <details id="p1" open>
+        <summary><span class="num">01</span>¿Quién es responsable de los datos?</summary>
+        <div class="cnt">
+          <dl class="ficha">
+            <div><dt>Responsable</dt><dd>Claudia Abigail Ramírez González y Jordan Cázares Elías, como operador de este Sitio</dd></div>
+            <div><dt>Domicilio</dt><dd>San Miguel de Allende, Guanajuato (para oír y recibir notificaciones)</dd></div>
+            <div><dt>Correo</dt><dd>{CORREO}</dd></div>
+          </dl>
+          <p>La información de cuentas de cada comunidad la captura y publica su propio comité del agua, que responde por ella. Como el Sitio solo muestra cifras totales que no identifican a nadie, esa información no es un dato personal.</p>
+          <p>Los datos personales que cada comité registra en el sistema SINAGUA (por ejemplo, su padrón de familias) son responsabilidad de ese comité, que debe darlos a conocer con su propio aviso de privacidad. SINAGUA solo los guarda y procesa por cuenta del comité, como encargado, y no los publica.</p>
+        </div>
+      </details>
+
+      <details id="p2">
+        <summary><span class="num">02</span>¿Qué datos tratamos?</summary>
+        <div class="cnt">
+          <p>Para consultar el Sitio no te pedimos nombre, correo, teléfono ni ningún otro dato de identificación. Solo se tratan:</p>
+          <ul>
+            <li>Datos técnicos de navegación: dirección IP, tipo de navegador y dispositivo, fecha y hora de la visita.</li>
+            <li>El registro de que aceptaste los Términos y este aviso, guardado en tu propio dispositivo.</li>
+          </ul>
+          <p>No tratamos datos personales sensibles.</p>
+        </div>
+      </details>
+
+      <details id="p3">
+        <summary><span class="num">03</span>¿Qué nunca se publica?</summary>
+        <div class="cnt">
+          <p>El Sitio muestra únicamente cifras totales por comunidad. Nunca se publican nombres de familias, adeudos individuales, domicilios, teléfonos, ni datos del comité o de los cobradores, aunque estén registrados en el sistema SINAGUA.</p>
+        </div>
+      </details>
+
+      <details id="p4">
+        <summary><span class="num">04</span>¿Para qué usamos los datos?</summary>
+        <div class="cnt">
+          <div class="tabla-in">
+            <table>
+              <thead><tr><th scope="col">Finalidad</th><th scope="col">Tipo</th></tr></thead>
+              <tbody>
+                <tr><td>Mostrar el Sitio correctamente en tu dispositivo</td><td><span class="tipo">Primaria</span></td></tr>
+                <tr><td>Proteger el Sitio contra usos indebidos o ataques</td><td><span class="tipo">Primaria</span></td></tr>
+                <tr><td>Obtener estadísticas anónimas de visitas para mejorar el servicio</td><td><span class="tipo sec">Secundaria</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details id="p5">
+        <summary><span class="num">05</span>¿Con quién se comparten?</summary>
+        <div class="cnt">
+          <p>No vendemos ni compartimos tus datos con terceros, salvo cuando lo exija una autoridad competente conforme a la ley, o con proveedores de alojamiento y de mapas que actúan por nuestra cuenta y bajo confidencialidad.</p>
+          <p>Al mostrar los mapas, tu navegador pide imágenes a los servidores de OpenStreetMap, que reciben tu dirección IP.</p>
+        </div>
+      </details>
+
+      <details id="p6">
+        <summary><span class="num">06</span>¿Cómo ejerzo mis derechos ARCO?</summary>
+        <div class="cnt">
+          <p>Puedes ejercer tus derechos de Acceso, Rectificación, Cancelación y Oposición, así como revocar tu consentimiento, escribiendo a {CORREO} con tu solicitud y un medio para responderte. Te contestaremos en los plazos que marca la ley.</p>
+        </div>
+      </details>
+
+      <details id="p7">
+        <summary><span class="num">07</span>¿Usan cookies?</summary>
+        <div class="cnt">
+          <p>El Sitio no usa cookies de rastreo. Solo guarda en tu navegador que aceptaste los Términos. Puedes borrarlo desde tu navegador; en ese caso se te pedirá aceptar de nuevo.</p>
+        </div>
+      </details>
+
+      <details id="p8">
+        <summary><span class="num">08</span>Cambios a este aviso</summary>
+        <div class="cnt">
+          <p>Cualquier cambio se publicará en esta página con su nueva fecha de actualización.</p>
+        </div>
+      </details>
+    </div>
+
+    <aside class="lateral">
+      <div class="arco">
+        <h2>Tus derechos ARCO</h2>
+        <div class="letras" aria-hidden="true">
+          <span><b>A</b>Acceso</span><span><b>R</b>Rectificar</span><span><b>C</b>Cancelar</span><span><b>O</b>Oponerte</span>
+        </div>
+        <p>Escríbenos con tu solicitud y un medio para responderte. Contestamos en los plazos de ley.</p>
+        <div class="correo">
+          <span id="correo-txt">{CORREO}</span>
+          <button type="button" id="copiar" aria-label="Copiar correo"><Icono nombre="copiar" tam={16} /><span id="copiar-txt">Copiar</span></button>
+        </div>
+      </div>
+      <div class="mini">
+        <strong>Datos de tu comunidad</strong>
+        <span>Si tus datos están en el padrón de tu comité del agua, pídele a tu comité su propio aviso de privacidad.</span>
+      </div>
+      <a class="mini enlace" href="/terminos"><Icono nombre="documento" tam={18} /><span>Ver los Términos y condiciones</span></a>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  const btnTodo = document.getElementById('abrir-todo');
+  const todos = Array.from(document.querySelectorAll<HTMLDetailsElement>('.secciones details'));
+  btnTodo?.addEventListener('click', () => {
+    const abrir = todos.some((d) => !d.open);
+    todos.forEach((d) => { d.open = abrir; });
+    btnTodo.textContent = abrir ? 'Cerrar todo' : 'Abrir todo';
+    btnTodo.setAttribute('aria-pressed', String(abrir));
+  });
+  // Si llegan con #p6 (por ejemplo desde otro enlace), abrir esa sección.
+  const destino = location.hash && document.querySelector<HTMLDetailsElement>(`details${location.hash}`);
+  if (destino) destino.open = true;
+
+  const copiar = document.getElementById('copiar');
+  const copiarTxt = document.getElementById('copiar-txt');
+  copiar?.addEventListener('click', async () => {
+    const texto = document.getElementById('correo-txt')?.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(texto);
+      if (copiarTxt) copiarTxt.textContent = 'Copiado';
+    } catch {
+      const sel = window.getSelection();
+      const nodo = document.getElementById('correo-txt');
+      if (sel && nodo) { const r = document.createRange(); r.selectNodeContents(nodo); sel.removeAllRanges(); sel.addRange(r); }
+    }
+    setTimeout(() => { if (copiarTxt) copiarTxt.textContent = 'Copiar'; }, 2000);
+  });
+</script>
+
+<style>
+  .hero { background: linear-gradient(180deg, var(--azul-claro), #fff); padding: 56px 0 32px; }
+  .hero-in { display: grid; gap: 14px; }
+  .vigente { font-size: 14px; color: var(--suave); }
+  .hero h1 { font-size: clamp(32px, 4.4vw, 46px); color: var(--tinta); text-wrap: balance; }
+  .hero p { max-width: 64ch; color: var(--texto); font-size: 18px; }
+
+  .compromisos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .compromisos li { border: 1px solid var(--linea); border-radius: var(--radio); padding: 20px; display: grid; gap: 8px; align-content: start; background: #fff; }
+  .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--azul-claro); color: var(--azul); display: grid; place-items: center; }
+  .compromisos h2 { font-size: 17px; color: var(--tinta); }
+  .compromisos p { font-size: 15px; color: var(--texto); }
+
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; padding-top: 40px; padding-bottom: 80px; align-items: start; }
+  .secciones { display: grid; gap: 12px; min-width: 0; }
+  .barra { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 4px; }
+  .barra p { font-size: 14px; color: var(--suave); max-width: 60ch; }
+  .abrir-todo { font: inherit; font-size: 14px; font-weight: 700; color: var(--azul); background: none; border: 1px solid var(--linea); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  .abrir-todo:hover { background: var(--azul-claro); }
+
+  details { border: 1px solid var(--linea); border-radius: 14px; background: #fff; scroll-margin-top: 16px; transition: border-color .15s, box-shadow .15s; }
+  details[open] { border-color: #B9D7E6; box-shadow: 0 8px 22px -16px rgba(11, 110, 153, .55); }
+  summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; align-items: center; gap: 14px; font-family: var(--titulo); font-weight: 600; font-size: 17px; color: var(--tinta); min-height: 56px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; font-size: 22px; line-height: 1; color: var(--azul); font-weight: 400; flex: none; }
+  details[open] summary::after { content: '–'; }
+  summary:hover { color: var(--azul-osc); }
+  .num { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: var(--suave); font-weight: 400; flex: none; }
+  .cnt { padding: 0 20px 20px 20px; display: grid; gap: 12px; color: var(--texto); max-width: 70ch; }
+  .cnt ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+
+  .ficha { margin: 0; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; font-size: 15px; }
+  .ficha div { display: grid; grid-template-columns: 130px minmax(0, 1fr); }
+  .ficha div + div { border-top: 1px solid var(--linea); }
+  .ficha dt, .ficha dd { margin: 0; padding: 10px 14px; }
+  .ficha dt { background: var(--fondo); color: var(--suave); font-weight: 700; }
+  .ficha dd { overflow-wrap: anywhere; }
+
+  .tabla-in { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+  .tipo { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 6px; background: var(--azul-claro); color: var(--azul-osc); white-space: nowrap; }
+  .tipo.sec { background: var(--fondo); color: var(--suave); }
+
+  .lateral { position: sticky; top: 24px; display: grid; gap: 14px; }
+  .arco { background: var(--azul-osc); color: #DCEBF3; border-radius: var(--radio); padding: 22px; display: grid; gap: 12px; }
+  .arco h2 { color: #fff; font-size: 19px; }
+  .arco p { font-size: 15px; }
+  .letras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .letras span { background: rgba(255, 255, 255, .1); border-radius: 10px; padding: 8px 0; text-align: center; display: grid; font-size: 11px; color: #B5D2E2; }
+  .letras b { font-family: var(--titulo); font-size: 20px; color: #fff; }
+  .correo { background: #fff; color: var(--azul-osc); border-radius: 10px; padding: 6px 6px 6px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; font-size: 14px; font-weight: 700; }
+  .correo span#correo-txt { min-width: 0; flex: 1 1 auto; word-break: break-word; }
+  .correo button { font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 8px 10px; background: var(--azul-claro); color: var(--azul); cursor: pointer; flex: none; }
+  .correo button:hover { background: #cfe6f2; }
+  .mini { border: 1px solid var(--linea); border-radius: 14px; padding: 16px; font-size: 14.5px; display: grid; gap: 6px; color: var(--texto); }
+  .mini strong { font-family: var(--titulo); color: var(--tinta); font-size: 15px; }
+  .mini.enlace { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--azul); font-weight: 700; }
+  .mini.enlace:hover { background: var(--azul-claro); }
+
+  @media (max-width: 900px) {
+    .compromisos { grid-template-columns: minmax(0, 1fr); }
+    .compromisos li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; }
+    .compromisos li .ico { grid-row: span 2; }
+    .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 28px; padding-bottom: 56px; }
+    .lateral { position: static; }
+    .hero { padding: 36px 0 24px; }
+  }
+  @media (max-width: 480px) {
+    .ficha div { grid-template-columns: minmax(0, 1fr); }
+    .ficha dt { padding-bottom: 2px; }
+    summary { padding: 14px 16px; font-size: 16px; }
+    .cnt { padding: 0 16px 18px; }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Documento from '../components/Documento.astro';
+const indice: [string, string][] = [
+  ['t1', '1. Aceptación'], ['t2', '2. Objeto del sitio'], ['t3', '3. Carácter informativo'], ['t4', '4. Origen de la información'],
+  ['t5', '5. Uso permitido'], ['t6', '6. Datos personales'], ['t7', '7. Propiedad intelectual'], ['t8', '8. Responsabilidad'],
+  ['t9', '9. Cambios'], ['t10', '10. Ley aplicable'], ['t11', '11. Contacto'],
+];
+---
+<Base titulo="Términos y condiciones · SINAGUA" pedirTerminos={false}>
+  <Documento titulo="Términos y condiciones de uso" indice={indice}>
+    <h2 id="t1">1. Aceptación</h2>
+    <p>Al entrar y usar este sitio web (el "Sitio") aceptas estos Términos y condiciones y el <a href="/privacidad">Aviso de privacidad</a>. Si no estás de acuerdo, te pedimos no usar el Sitio.</p>
+    <h2 id="t2">2. Objeto del sitio</h2>
+    <p>El Sitio permite consultar, de forma gratuita y sin registro, información financiera resumida que los comités del agua de cada comunidad registran en el sistema SINAGUA: ingresos, gastos por concepto, saldo disponible, porcentaje de familias al corriente y resultado de los cortes de caja.</p>
+    <h2 id="t3">3. Carácter informativo</h2>
+    <p>La información del Sitio es únicamente informativa. No constituye un estado de cuenta, recibo, factura, acta ni documento oficial, y no sustituye la rendición de cuentas que el comité realiza ante la asamblea de la comunidad.</p>
+    <h2 id="t4">4. Origen de la información</h2>
+    <p>Los datos son capturados y publicados por el comité del agua de cada comunidad, quien es responsable de su veracidad y actualización. Cada comité decide si su comunidad aparece en el Sitio. SINAGUA solo muestra la información tal como fue registrada y no garantiza que esté libre de errores u omisiones.</p>
+    <h2 id="t5">5. Uso permitido</h2>
+    <p>Puedes consultar y compartir la información con fines personales, comunitarios o informativos. No está permitido:</p>
+    <ul>
+      <li>Usar la información para difamar, acosar o perjudicar a cualquier persona o comité.</li>
+      <li>Extraer datos de forma masiva o automatizada, o intentar acceder a partes no públicas del sistema.</li>
+      <li>Alterar, presentar como oficial o modificar la información mostrada.</li>
+    </ul>
+    <h2 id="t6">6. Datos personales</h2>
+    <p>El Sitio no publica datos personales de las familias, del comité ni de los cobradores: solo cifras totales por comunidad. Para consultar no se te pide ningún dato. El tratamiento de la información técnica de navegación se describe en el <a href="/privacidad">Aviso de privacidad</a>.</p>
+    <h2 id="t7">7. Propiedad intelectual</h2>
+    <p>El nombre SINAGUA, su logotipo, diseño y software son propiedad de sus titulares. La información financiera de cada comunidad pertenece a la propia comunidad. Las fotografías se usan bajo licencia CC BY-SA 4.0 con el crédito de su autor, y los mapas son © colaboradores de OpenStreetMap.</p>
+    <h2 id="t8">8. Limitación de responsabilidad</h2>
+    <p>SINAGUA no se hace responsable por decisiones tomadas con base en la información del Sitio, ni por interrupciones temporales del servicio. Cualquier duda o aclaración sobre las cuentas de una comunidad debe dirigirse a su comité del agua o a su asamblea.</p>
+    <h2 id="t9">9. Cambios a estos términos</h2>
+    <p>Estos términos pueden actualizarse. La versión vigente siempre estará en esta página con su fecha de actualización. Si hay cambios importantes, se te pedirá aceptarlos de nuevo.</p>
+    <h2 id="t10">10. Ley aplicable</h2>
+    <p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Cualquier controversia se resolverá ante los tribunales competentes de San Miguel de Allende, Guanajuato.</p>
+    <h2 id="t11">11. Contacto</h2>
+    <p>Operador del Sitio: CLAUDIA ABIGAIL RAMIREZ GONZALEZ Y JORDAN CAZARES ELIAS<br />Domicilio para notificaciones: San Miguel de Allende, Guanajuato<br />Correo: sinagua.pozo@gmail.com</p>
+    <p>Las dudas o aclaraciones sobre las cuentas de una comunidad se atienden con su comité del agua, que es quien publica esa información.</p>
+  </Documento>
+</Base>

@@ -1,0 +1,51 @@
+:root {
+  --azul: #0B6E99;
+  --azul-osc: #0A4A68;
+  --azul-claro: #E3F1F8;
+  --ambar: #F2A93B;
+  --ambar-osc: #B8661F;
+  --amarillo: #FFD27A;
+  --verde: #2E8A6A;
+  --verde-osc: #1A5E3B;
+  --verde-claro: #E4F3EA;
+  --tinta: #0F2533;
+  --texto: #33495A;
+  --suave: #4A6070;
+  --linea: #DCE6EC;
+  --fondo: #F4F8FB;
+  --rojo: #B42318;
+  --radio: 16px;
+  --titulo: 'Manrope', system-ui, sans-serif;
+  --cuerpo: 'Manrope', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--cuerpo); color: var(--tinta); background: #fff; font-size: 17px; line-height: 1.55; }
+img { max-width: 100%; display: block; }
+a { color: var(--azul); }
+a:hover { color: #084F6E; }
+h1, h2, h3 { font-family: var(--titulo); line-height: 1.15; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; width: 100%; }
+.oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.etiqueta { color: var(--azul); font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+.btn { transition: background .25s, color .25s, transform .25s, box-shadow .25s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.btn-azul { background: var(--azul); color: #fff; }
+.btn-azul:hover { background: #095b7f; color: #fff; }
+.btn-ambar { background: var(--ambar); color: #2B1A00; }
+.btn-amarillo { background: var(--amarillo); color: #2B1A00; }
+.seccion { padding: 80px 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+.chip-ok { background: var(--verde-claro); color: var(--verde-osc); }
+.chip-pend { background: #FFF1D6; color: #7A4A00; }
+.chip-ok .si-pend, .chip-pend .si-ok, .chip-sin .si-ok, .chip-sin .si-pend { display: none; }
+.chip-sin { background: #EEF2F5; color: #44525C; }
+.icono { flex: none; }
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .seccion { padding: 56px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

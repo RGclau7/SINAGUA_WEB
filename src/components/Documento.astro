@@ -1,0 +1,38 @@
+---
+// Plantilla para textos legales: índice a la izquierda y texto a la derecha.
+interface Props { titulo: string; indice: [string, string][]; resumen?: string }
+const { titulo, indice, resumen } = Astro.props;
+---
+<div class="wrap doc-grid">
+  <aside>
+    {resumen && <p class="resumen"><strong>En pocas palabras</strong>{resumen}</p>}
+    <nav aria-label="Contenido">
+      <strong>Contenido</strong>
+      {indice.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}
+    </nav>
+  </aside>
+  <article class="doc">
+    <h1>{titulo}</h1>
+    <p class="fecha">Última actualización: 16 de noviembre de 2026</p>
+    <slot />
+  </article>
+</div>
+<style>
+  .doc-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; padding-top: 48px; padding-bottom: 72px; }
+  aside { position: sticky; top: 24px; align-self: start; display: grid; gap: 24px; }
+  .resumen { background: var(--azul-claro); padding: 16px; border-radius: 12px; font-size: 15px; display: grid; gap: 4px; }
+  nav { display: grid; gap: 6px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--texto); }
+  nav a:hover { color: var(--azul); }
+  .doc { max-width: 720px; color: var(--texto); }
+  .doc h1 { font-size: clamp(30px, 4vw, 40px); color: var(--tinta); }
+  .fecha { color: var(--suave); margin: 8px 0 24px; font-size: 15px; }
+  .doc :global(h2) { font-size: 21px; color: var(--tinta); margin: 32px 0 8px; scroll-margin-top: 16px; }
+  .doc :global(p) { margin: 0 0 12px; }
+  .doc :global(ul) { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; }
+  @media (max-width: 900px) {
+    .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 32px; }
+    aside { position: static; }
+    nav { display: none; }
+  }
+</style>

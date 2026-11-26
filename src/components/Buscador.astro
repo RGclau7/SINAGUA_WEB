@@ -1,0 +1,81 @@
+---
+// Buscador de comunidades. Lee /buscar.json (un índice pequeño) solo cuando la persona empieza a escribir.
+interface Props { sugeridas?: { slug: string; nombre: string }[] }
+const { sugeridas = [] } = Astro.props;
+---
+<div class="buscador" data-buscador>
+  <form class="caja" role="search" action="/" data-form>
+    <label for="q" class="oculto">Nombre de la comunidad o municipio</label>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A6070" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="Escribe tu comunidad o municipio" aria-controls="resultados" aria-autocomplete="list" />
+    <button class="btn btn-azul" type="submit">Buscar</button>
+  </form>
+  <ul id="resultados" class="resultados" role="listbox" hidden></ul>
+  <p class="vacio" data-vacio hidden>No encontramos esa comunidad. Puede que su comité todavía no publique su información.</p>
+  {sugeridas.length > 0 && (
+    <div class="sugeridas" data-sugeridas>
+      <span>Más buscadas:</span>
+      {sugeridas.map((s) => <a href={`/comunidad/${s.slug}`}>{s.nombre}</a>)}
+    </div>
+  )}
+</div>
+<script>
+  type Item = { slug: string; nombre: string; lugar: string; texto: string };
+  const quitar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-buscador]')) {
+    const input = raiz.querySelector('input') as HTMLInputElement;
+    const lista = raiz.querySelector('.resultados') as HTMLUListElement;
+    const vacio = raiz.querySelector('[data-vacio]') as HTMLElement;
+    const sug = raiz.querySelector('[data-sugeridas]') as HTMLElement | null;
+    const form = raiz.querySelector('[data-form]') as HTMLFormElement;
+    let indice: Item[] | null = null;
+    let primero: Item | undefined;
+    const cargar = async () => {
+      if (indice) return indice;
+      const r = await fetch('/buscar.json');
+      indice = (await r.json()) as Item[];
+      return indice;
+    };
+    const pintar = async () => {
+      const q = quitar(input.value.trim());
+      if (sug) sug.hidden = q.length > 0;
+      if (!q) { lista.hidden = true; vacio.hidden = true; return; }
+      const items = (await cargar()).filter((i) => i.texto.includes(q)).slice(0, 6);
+      primero = items[0];
+      lista.replaceChildren(...items.map((i) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        const a = document.createElement('a');
+        a.href = `/comunidad/${i.slug}`;
+        const n = document.createElement('strong'); n.textContent = i.nombre;
+        const l = document.createElement('span'); l.textContent = i.lugar;
+        a.append(n, l);
+        li.append(a);
+        return li;
+      }));
+      lista.hidden = items.length === 0;
+      vacio.hidden = items.length > 0;
+    };
+    input.addEventListener('input', pintar);
+    input.addEventListener('focus', () => { cargar(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await pintar();
+      if (primero) location.href = `/comunidad/${primero.slug}`;
+    });
+  }
+</script>
+<style>
+  .buscador { display: flex; flex-direction: column; gap: 10px; max-width: 560px; width: 100%; }
+  .caja { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 0 7px 0 18px; min-height: 64px; background: rgba(255,255,255,.97); box-shadow: 0 18px 40px rgba(0,0,0,.22); transition: box-shadow .3s; }
+  input { flex: 1; border: 0; outline: none; font: inherit; font-size: 18px; background: transparent; color: var(--tinta); min-width: 0; min-height: 56px; }
+  .resultados { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+  .resultados :global(a) { display: flex; flex-direction: column; padding: 14px 18px; text-decoration: none; color: var(--tinta); border-bottom: 1px solid #EEF2F5; min-height: 44px; }
+  .resultados :global(a:hover), .resultados :global(a:focus) { background: #F5F9FB; }
+  .resultados :global(span) { font-size: 14px; color: var(--suave); }
+  .vacio { background: #fff; color: var(--suave); border-radius: 12px; padding: 14px 18px; }
+  .sugeridas { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 15px; color: #CFE5F0; }
+  .sugeridas a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.35); padding: 6px 12px; border-radius: 999px; }
+  .sugeridas a:hover { background: rgba(255,255,255,.12); }
+  @media (max-width: 480px) { .btn { padding: 0 14px; } .caja { padding-left: 14px; } }
+</style>

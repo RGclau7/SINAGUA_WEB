@@ -1,0 +1,41 @@
+---
+import Gota from './Gota.astro';
+---
+<footer class="pie">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col">
+        <span class="marca"><span class="logo"><Gota color="#fff" /></span>SINAGUA</span>
+        <span>Sistema de gestión del agua comunitaria. Página de consulta pública con fines informativos.</span>
+      </div>
+      <div class="col">
+        <strong>Sitio</strong>
+        <a href="/">Buscar comunidad</a>
+        <a href="/que-es">¿Qué es SINAGUA?</a>
+        <a href="/#preguntas">Preguntas frecuentes</a>
+      </div>
+      <div class="col">
+        <strong>Legal</strong>
+        <a href="/terminos">Términos y condiciones</a>
+        <a href="/privacidad">Aviso de privacidad</a>
+        <span>Contacto: sinagua.pozo@gmail.com</span>
+      </div>
+    </div>
+    <div class="base">
+      <span>© {new Date().getFullYear()} SINAGUA. Todos los derechos reservados.</span>
+      <span>Fotos: Juan Carlos Fonseca Mata, CC BY-SA 4.0, vía Wikimedia Commons. Mapas © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .pie { background: var(--tinta); color: #C9D6DE; padding: 56px 0 28px; margin-top: auto; font-size: 15px; }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+  .col { display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+  .col strong { color: #fff; }
+  .col a, .base a { color: #C9D6DE; }
+  .col a:hover, .base a:hover { color: #fff; }
+  .marca { display: flex; align-items: center; gap: 10px; color: #fff; font-family: var(--titulo); font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--azul); display: flex; align-items: center; justify-content: center; }
+  .base { border-top: 1px solid #2A4152; margin-top: 36px; padding-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+</style>

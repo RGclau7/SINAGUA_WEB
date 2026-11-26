@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+const pasos = [
+  ['La asamblea fija la cuota', 'Cuánto aporta cada familia al mes.'],
+  ['Se cobra con recibo', 'El cobrador registra cada pago.'],
+  ['Corte de caja', 'El comité revisa que todo cuadre.'],
+  ['Gastos del pozo', 'Luz, reparaciones, cloro, con comprobante.'],
+  ['Cuentas públicas', 'En esta página y en la asamblea.'],
+];
+---
+<Base titulo="¿Qué es SINAGUA?" descripcion="SINAGUA es el sistema que usan los comités del agua para llevar en orden los cobros, los gastos y los cortes de caja del pozo comunitario.">
+  <section class="intro">
+    <div class="wrap">
+      <h1>¿Qué es SINAGUA?</h1>
+      <p>SINAGUA es un sistema para que los comités del agua administren el pozo comunitario con orden y claridad. Lleva el registro del dinero: cuotas, multas, gastos y cortes de caja. No mide el consumo de agua de cada casa.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="wrap tres">
+      <div><h2>Cobros ordenados</h2><p>Cada pago se registra con un recibo y folio. El comité sabe qué meses están pagados.</p></div>
+      <div><h2>Gastos con comprobante</h2><p>Cada gasto lleva su nota o factura y se indica de qué fondo salió.</p></div>
+      <div><h2>Cortes de caja claros</h2><p>Se compara lo cobrado con lo entregado. Si algo no cuadra, el sistema avisa.</p></div>
+    </div>
+  </section>
+
+  <section class="seccion camino">
+    <div class="wrap">
+      <h2 class="h2">El camino del dinero del agua</h2>
+      <ol>
+        {pasos.map(([t, d], i) => <li><span>{i + 1}</span><strong>{t}</strong>{d}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="wrap">
+      <h2 class="h2">Disponible donde lo necesitas</h2>
+      <dl class="donde">
+        <div><dt>Escritorio</dt><dd>Para el comité. Funciona sin internet.</dd></div>
+        <div><dt>Celular</dt><dd>Para cobradores y familias.</dd></div>
+        <div><dt>Web</dt><dd>Para que cualquiera consulte.</dd></div>
+      </dl>
+      <a class="btn btn-azul" href="/">Buscar mi comunidad</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { background: linear-gradient(160deg, #0A4A68, #0B6E99); color: #fff; padding: 64px 0; }
+  .intro h1 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 16px; }
+  .intro p { max-width: 40em; font-size: 19px; color: #D7E9F2; }
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .tres > div { border-top: 4px solid var(--azul); padding-top: 16px; }
+  .tres h2 { font-size: 21px; margin-bottom: 8px; }
+  .tres p { color: var(--texto); }
+  .h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 32px; }
+  .camino { background: var(--fondo); }
+  .camino ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; position: relative; }
+  .camino ol::before { content: ''; position: absolute; top: 22px; left: 10%; right: 10%; border-top: 2px dashed #9FBCCC; }
+  .camino li { position: relative; display: flex; flex-direction: column; gap: 4px; color: var(--suave); font-size: 15px; }
+  .camino span { width: 44px; height: 44px; border-radius: 50%; background: var(--azul); color: #fff; font-family: var(--titulo); font-weight: 700; display: grid; place-items: center; margin-bottom: 8px; box-shadow: 0 0 0 6px var(--fondo); }
+  .camino strong { color: var(--tinta); font-size: 17px; }
+  .donde { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 0 32px; }
+  .donde > div { padding: 0 24px; }
+  .donde > div:first-child { padding-left: 0; }
+  .donde > div + div { border-left: 1px solid var(--linea); }
+  .donde dt { font-family: var(--titulo); font-weight: 700; font-size: 20px; }
+  .donde dd { margin: 4px 0 0; color: var(--texto); }
+  @media (max-width: 900px) {
+    .tres, .donde { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .donde > div { padding: 0; border-left: 0 !important; }
+    .camino ol { grid-template-columns: minmax(0, 1fr); }
+    .camino ol::before { top: 22px; bottom: 22px; left: 21px; right: auto; border-top: 0; border-left: 2px dashed #9FBCCC; }
+    .camino li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; }
+    .camino li span { grid-row: span 2; margin: 0; }
+  }
+</style>
