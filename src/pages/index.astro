@@ -13,6 +13,15 @@ export const prerender = false;
 const datos = await cargarDatos(Astro.locals.cfContext);
 const comunidades = datos.comunidades;
 const hay = comunidades.length > 0;
+// Cifras de todas las comunidades juntas (solo totales) para la franja bajo la portada.
+const familias = comunidades.reduce((s, c) => s + c.familias, 0);
+const alCorriente = comunidades.reduce((s, c) => s + c.alCorriente, 0);
+const cifras = [
+  { n: comunidades.length.toLocaleString('es-MX'), t: comunidades.length === 1 ? 'comunidad publica sus cuentas' : 'comunidades publican sus cuentas', ic: 'escudo-ok' },
+  { n: new Set(comunidades.map((c) => c.municipio).filter(Boolean)).size.toLocaleString('es-MX'), t: 'municipios', ic: 'casa' },
+  { n: familias.toLocaleString('es-MX'), t: 'familias usuarias del pozo', ic: 'credencial' },
+  { n: `${Math.round((alCorriente / Math.max(familias, 1)) * 100)}%`, t: 'de las familias al corriente', ic: 'grafica' },
+] as const;
 const sugeridas = comunidades.slice(0, 3).map((c) => ({ slug: c.slug, nombre: c.nombre }));
 const preguntas = [
   ['¿Quién publica esta información?', 'El comité del agua de cada comunidad, desde el sistema SINAGUA. Cada comité decide si su comunidad aparece en esta página.'],
@@ -38,7 +47,17 @@ const preguntas = [
     </div>
   </section>
 
-  <section id="ver" class="seccion">
+  {hay && (
+    <div class="wrap franja-wrap">
+      <ul class="franja" aria-label="SINAGUA en números">
+        {cifras.map((c) => (
+          <li><span class="f-ic"><Icono nombre={c.ic} tam={22} /></span><span><b>{c.n}</b><small>{c.t}</small></span></li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <section id="ver" class="seccion fondo">
     <div class="wrap">
       <div class="sec-cab" data-revelar>
         <div><p class="etiqueta">Qué puedes consultar</p><h2 class="h2">Todo lo importante, en un vistazo</h2></div>
@@ -52,7 +71,7 @@ const preguntas = [
     </div>
   </section>
 
-  <section id="mapa" class="seccion fondo">
+  <section id="mapa" class="seccion">
     <div class="wrap">
       <div class="sec-cab" data-revelar>
         <div><p class="etiqueta">Busca tu comunidad</p><h2 class="h2">Comunidades que ya publican sus cuentas</h2></div>
@@ -140,7 +159,7 @@ const preguntas = [
   .hero-foto { position: absolute; inset: 0; }
   .hero-foto img { width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; animation: acercar 22s ease-out both; }
   .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6, 22, 33, .88) 0%, rgba(6, 22, 33, .64) 46%, rgba(6, 22, 33, .18) 100%), linear-gradient(0deg, rgba(6, 22, 33, .55), transparent 40%); }
-  .hero-in { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 88px; display: grid; gap: 20px; }
+  .hero-in { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 130px; display: grid; gap: 20px; }
   .hero-in > * { max-width: 680px; }
   .kicker { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #A9D8EC; }
   .hero h1 { font-size: clamp(38px, 5.6vw, 66px); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
@@ -153,22 +172,35 @@ const preguntas = [
   @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes acercar { from { transform: scale(1.12); } to { transform: scale(1); } }
 
+  /* ---------- Franja de cifras (solo computadora) ---------- */
+  .franja-wrap { position: relative; z-index: 2; margin-top: -52px; }
+  .franja { list-style: none; margin: 0; padding: 22px 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; background: #fff; border-radius: 22px; box-shadow: 0 18px 50px rgba(15, 37, 51, .14); }
+  .franja li { display: flex; align-items: center; gap: 14px; }
+  .f-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--azul-claro); color: var(--azul); flex: none; }
+  .franja b { display: block; font-family: var(--titulo); font-size: 26px; line-height: 1.1; color: var(--tinta); }
+  .franja small { display: block; font-size: 14px; color: var(--suave); line-height: 1.3; }
+  .franja-wrap + .seccion { margin-top: -60px; padding-top: 124px; }
+
   /* ---------- Secciones ---------- */
-  .seccion { padding: 104px 0; }
+  .seccion { padding: 72px 0; }
+  #ver { padding-bottom: 56px; }
+  #ver + .seccion { padding-top: 64px; }
   .fondo { background: var(--fondo); }
   .h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
-  .sec-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; margin-bottom: 48px; }
-  .sec-cab .h2 { max-width: 18ch; }
+  .sec-cab { display: grid; gap: 12px; margin-bottom: 32px; max-width: 680px; }
+  .sec-cab .h2 { max-width: 22ch; }
   .etiqueta { margin-bottom: 10px; }
   .sec-cab p:not(.etiqueta) { color: var(--suave); max-width: 42ch; font-size: 17px; }
   .sub { color: var(--suave); margin-top: 14px; font-size: 17px; }
   .vacio { padding: 32px; border-radius: 18px; color: var(--suave); text-align: center; background: #fff; }
 
   .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-  .tres { gap: 24px !important; }
-  .tres > div { display: grid; gap: 10px; align-content: start; justify-items: start; background: var(--fondo); border-radius: 20px; padding: 28px; transition: transform .25s, box-shadow .25s; }
+  .tres { gap: 20px !important; }
+  .tres > div { display: grid; gap: 10px; align-content: start; justify-items: start; background: #fff; border-radius: 20px; padding: 28px; transition: transform .25s, box-shadow .25s; }
   .tres > div:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15, 37, 51, .08); }
-  .tres .n { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--azul); margin-bottom: 6px; box-shadow: 0 2px 8px rgba(15, 37, 51, .06); }
+  .tres .n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--azul); color: #fff; margin-bottom: 6px; }
+  .tres > div:nth-child(2) .n { background: var(--verde); }
+  .tres > div:nth-child(3) .n { background: var(--ambar-osc); }
   .tres h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
   .tres p { color: var(--suave); }
 
@@ -180,7 +212,8 @@ const preguntas = [
   .h-txt h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
   .h-txt p:last-child { color: #C2D1DA; font-size: 17px; line-height: 1.7; }
 
-  .priv { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 72px; align-items: start; }
+  .priv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .priv > div:first-child { max-width: 680px; }
   .priv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
   .priv-cols { gap: 20px !important; }
   .priv-cols > div { display: grid; gap: 16px; align-content: start; background: var(--verde-claro); border-radius: 20px; padding: 26px; }
@@ -221,11 +254,15 @@ const preguntas = [
   :global(.revelar-listo) [data-revelar].visto { opacity: 1; transform: none; }
 
   @media (max-width: 900px) {
+    .franja-wrap { display: none; }
+    .franja-wrap + .seccion { margin-top: 0; padding-top: 72px; }
     .hero { min-height: 620px; }
     .hero-in { padding-top: 48px; padding-bottom: 56px; }
-    .seccion { padding: 72px 0; }
+    .seccion { padding: 56px 0; }
+    #ver { padding-bottom: 48px; }
+    #ver + .seccion { padding-top: 48px; }
     .tres, .historia, .priv, .faq-grid { grid-template-columns: minmax(0, 1fr); }
-    .tres { gap: 32px; }
+    .tres { gap: 12px !important; }
     .priv, .faq-grid { gap: 32px; }
     .h-foto { min-height: 260px; max-height: 340px; }
     .h-txt { padding: 56px 24px; }
