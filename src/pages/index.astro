@@ -5,7 +5,11 @@ import Base from '../layouts/Base.astro';
 import Buscador from '../components/Buscador.astro';
 import MapaComunidades from '../components/MapaComunidades.astro';
 import { cargarDatos } from '../lib/datos';
-const datos = await cargarDatos();
+
+// Se arma en cada visita con los datos más recientes (ver lib/datos.ts).
+export const prerender = false;
+
+const datos = await cargarDatos(Astro.locals.cfContext);
 const comunidades = datos.comunidades;
 const hay = comunidades.length > 0;
 const sugeridas = comunidades.slice(0, 3).map((c) => ({ slug: c.slug, nombre: c.nombre }));

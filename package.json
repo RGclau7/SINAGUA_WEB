@@ -10,7 +10,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "14.4.9",
     "astro": "7.4.12",
-    "leaflet": "1.9.4"
+    "leaflet": "1.9.4",
+    "wrangler": "4.169.0"
   }
 }

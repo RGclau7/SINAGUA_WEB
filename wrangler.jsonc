@@ -1,11 +1,12 @@
-// Publicación en Cloudflare (Workers con archivos estáticos).
-// Cloudflare corre "npm run build" y luego "npx wrangler deploy", que sube la carpeta dist/.
+// Publicación en Cloudflare Workers.
+// Cloudflare corre "npm run build" y luego "npx wrangler deploy".
 // La variable SINAGUA_API_URL se pone en Cloudflare como "variable de compilación".
 {
   "name": "sinagua-web",
+  "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "directory": "./dist"
   }
 }

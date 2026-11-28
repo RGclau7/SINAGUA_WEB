@@ -1,6 +1,8 @@
 // Datos públicos de las comunidades.
-// Al construir el sitio se piden a la API pública de SINAGUA (SINAGUA_API_URL).
-// Si no hay API configurada, se usan los datos de ejemplo.
+// La página se arma en Cloudflare al momento de cada visita, con los datos del servidor de SINAGUA
+// (SINAGUA_API_URL): así lo que un comité publica en el escritorio se ve sin volver a construir.
+// "En vivo con respaldo": si el servidor de Render está dormido, se muestra al instante la última
+// copia buena (en memoria o la que se guardó al construir) y se despierta al servidor por detrás.
 // Aquí solo hay totales: nunca nombres, adeudos individuales, domicilios ni teléfonos.
 import ejemplo from '../data/ejemplo.json';
 
@@ -16,7 +18,7 @@ export interface Comunidad {
   /** Ubicación para el pin del mapa (opcional). */
   lat: number | null;
   lng: number | null;
-  /** Foto que subió el comité, ya copiada al sitio (/fotos/…). Sin foto: color con las iniciales. */
+  /** Foto que subió el comité, servida por el sitio (/fotos/…). Sin foto: color con las iniciales. */
   foto: string | null;
   caja: number;
   familias: number;
@@ -25,61 +27,96 @@ export interface Comunidad {
   ultimoCorte: { fecha: string; cuadro: boolean } | null;
   meses: Mes[];
 }
-export interface Datos { actualizado: string; ejemplo?: boolean; comunidades: Comunidad[] }
-/** Una foto por copiar al sitio al construirlo: de dónde se baja y con qué nombre queda. */
-export interface FotoPorCopiar { archivo: string; origen: string }
 
-const API = ((import.meta.env.SINAGUA_API_URL as string | undefined) ?? '').replace(/\/$/, '');
-/** Cuánto se espera a la API antes de avisar que no contesta. */
-// Al construir (Cloudflare Pages) se espera más: el servidor gratis de Render tarda ~1 minuto en despertar.
-const ESPERA_MS = import.meta.env.DEV ? 15000 : 120000;
-let cache: Datos | null = null;
-let fotos: FotoPorCopiar[] = [];
+export interface Datos { actualizado: string; ejemplo?: boolean; comunidades: Comunidad[] }
+type ComunidadApi = Omit<Comunidad, 'foto'> & { foto: FotoApi | null };
+interface RespuestaApi { data: { actualizado: string; comunidades: ComunidadApi[] } }
+/** Quien atiende la visita: deja seguir trabajando a Cloudflare después de responder. */
+export interface Contexto { waitUntil?: (p: Promise<unknown>) => void }
+
+declare const __SINAGUA_API__: string;
+const API = (typeof __SINAGUA_API__ === 'string' ? __SINAGUA_API__ : '').replace(/\/$/, '');
+/** Datos con menos de esta edad se usan tal cual; más viejos se muestran y se renuevan por detrás. */
+const FRESCO_MS = 60_000;
+/** Primera visita sin copia en memoria: cuánto se espera al servidor antes de usar el respaldo. */
+const ESPERA_MS = 6_000;
+/** Para despertar a Render por detrás (tarda cerca de un minuto). */
+const DESPERTAR_MS = 100_000;
+
+// Copia que se guardó al construir (integrations/respaldo.mjs). Puede no existir.
+const respaldoArchivo = Object.values(import.meta.glob<RespuestaApi>('../data/respaldo.json', { eager: true, import: 'default' }))[0];
+
+let memoria: { datos: Datos; en: number } | null = null;
+let renovando: Promise<Datos | null> | null = null;
+/** Foto pedida por el sitio → dirección en el servidor. */
+const origenes = new Map<string, string>();
 
 /** Solo letras, números y guiones: así nada raro de la API llega a una ruta del sitio. */
 const seguro = (t: string) => /^[a-z0-9-]{1,90}$/.test(t);
 
-export async function cargarDatos(): Promise<Datos> {
-  // Al construir se lee una sola vez. Con "npm run dev" se vuelve a preguntar en cada visita,
-  // para ver al momento lo que el comité cambie en el escritorio.
-  if (cache && !import.meta.env.DEV) return cache;
-  if (API) {
-    let r: Response;
-    try {
-      // Con tiempo límite: si el servidor acepta la conexión pero no contesta (por ejemplo, se
-      // está despertando en la nube), se avisa en vez de quedarse esperando sin fin.
-      r = await fetch(`${API}/api/v1/publico/comunidades`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(ESPERA_MS) });
-    } catch (e) {
-      const tardo = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
-      throw new Error(tardo
-        ? `La API pública de SINAGUA (${API}) no contestó en ${ESPERA_MS / 1000} segundos. Revisa que el servidor esté encendido.`
-        : `No se pudo conectar con la API pública de SINAGUA (${API}). Revisa que el servidor esté encendido.`);
+function convertir(json: RespuestaApi): Datos {
+  const comunidades = json.data.comunidades.filter((c) => seguro(c.slug)).map((c) => {
+    let foto: string | null = null;
+    const f = c.foto;
+    if (f && ['jpg', 'png', 'webp'].includes(f.tipo) && seguro(f.version) && f.url.startsWith('/api/v1/publico/')) {
+      const archivo = `${c.slug}-${f.version}.${f.tipo}`;
+      origenes.set(archivo, `${API}${f.url}`);
+      foto = `/fotos/${archivo}`;
     }
-    if (!r.ok) throw new Error(`La API pública de SINAGUA (${API}) respondió ${r.status}. Revisa que el servidor esté encendido.`);
-    const json = (await r.json()) as { data: Omit<Datos, 'comunidades'> & { comunidades: (Omit<Comunidad, 'foto'> & { foto: FotoApi | null })[] } };
-    fotos = [];
-    const comunidades = json.data.comunidades.filter((c) => seguro(c.slug)).map((c) => {
-      let foto: string | null = null;
-      const f = c.foto;
-      if (f && ['jpg', 'png', 'webp'].includes(f.tipo) && seguro(f.version) && f.url.startsWith('/api/v1/publico/')) {
-        const archivo = `${c.slug}-${f.version}.${f.tipo}`;
-        fotos.push({ archivo, origen: `${API}${f.url}` });
-        foto = `/fotos/${archivo}`;
-      }
-      return { ...c, foto };
-    });
-    cache = { actualizado: json.data.actualizado, comunidades };
-  } else {
-    cache = structuredClone(ejemplo) as Datos;
-  }
-  cache.comunidades.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-  return cache;
+    return { ...c, foto };
+  });
+  comunidades.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  return { actualizado: json.data.actualizado, comunidades };
 }
 
-/** Fotos de los comités que se copian al sitio (para no depender de que el servidor esté despierto). */
-export async function fotosPorCopiar(): Promise<FotoPorCopiar[]> {
-  await cargarDatos();
-  return fotos;
+async function pedir(espera: number): Promise<Datos> {
+  const r = await fetch(`${API}/api/v1/publico/comunidades`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(espera) });
+  if (!r.ok) throw new Error(`La API pública de SINAGUA respondió ${r.status}.`);
+  const datos = convertir((await r.json()) as RespuestaApi);
+  memoria = { datos, en: Date.now() };
+  return datos;
+}
+
+/** Renueva por detrás, una sola vez aunque lleguen varias visitas juntas. */
+function renovar(ctx?: Contexto) {
+  if (!renovando) {
+    renovando = pedir(DESPERTAR_MS).catch(() => null).finally(() => { renovando = null; });
+  }
+  ctx?.waitUntil?.(renovando);
+}
+
+function respaldo(): Datos {
+  if (respaldoArchivo?.data) return convertir(respaldoArchivo);
+  return { actualizado: new Date().toISOString(), comunidades: [] };
+}
+
+export async function cargarDatos(ctx?: Contexto): Promise<Datos> {
+  // Sin servidor configurado (por ejemplo, al diseñar en la computadora): datos de ejemplo.
+  if (!API) {
+    const datos = structuredClone(ejemplo) as Datos;
+    datos.comunidades.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    return datos;
+  }
+  if (memoria && Date.now() - memoria.en < FRESCO_MS) return memoria.datos;
+  if (memoria) {
+    renovar(ctx);
+    return memoria.datos;
+  }
+  try {
+    const listos = await Promise.race([renovando ?? pedir(ESPERA_MS), new Promise<null>((ok) => setTimeout(() => ok(null), ESPERA_MS))]);
+    if (listos) return listos;
+    throw new Error('El servidor no contestó a tiempo.');
+  } catch {
+    // El servidor no contestó a tiempo (probablemente dormido): respaldo ahora, y a despertarlo.
+    renovar(ctx);
+    return respaldo();
+  }
+}
+
+/** Dirección en el servidor de una foto del sitio, o null si no es una foto conocida. */
+export async function origenFoto(archivo: string, ctx?: Contexto): Promise<string | null> {
+  if (!origenes.has(archivo)) await cargarDatos(ctx);
+  return origenes.get(archivo) ?? null;
 }
 
 /** Portada sin foto: iniciales y un color fijo sacado del nombre (la misma cuenta que el escritorio). */

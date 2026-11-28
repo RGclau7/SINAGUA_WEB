@@ -2,21 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import ImagenComunidad from '../../components/ImagenComunidad.astro';
 import Icono from '../../components/Icono.astro';
-// Solo en desarrollo: cuando cambia la lista de comunidades publicadas se actualiza este archivo
-// (ver integrations/rutas-vivas.mjs) y Astro vuelve a calcular las páginas de cada comunidad.
-import rutasDev from '../../data/rutas-dev.json';
-void rutasDev;
-import { cargarDatos, pesos, pct, periodo, gastoMes, mesCorto, mesLargo, fechaLarga, type Comunidad, lugar } from '../../lib/datos';
+import { cargarDatos, pesos, pct, periodo, gastoMes, mesCorto, mesLargo, fechaLarga, lugar } from '../../lib/datos';
 
-export async function getStaticPaths() {
-  const { comunidades } = await cargarDatos();
-  return comunidades.map((c) => ({ params: { slug: c.slug }, props: { c } }));
-}
-interface Props { c: Comunidad }
-const datos = await cargarDatos();
-// Se toma de los datos recién leídos (no de getStaticPaths), para que con "npm run dev" se vea
-// al momento la foto o los números que el comité acaba de cambiar.
-const c = datos.comunidades.find((x) => x.slug === Astro.props.c.slug) ?? Astro.props.c;
+// Se arma en cada visita con los datos más recientes (ver lib/datos.ts).
+export const prerender = false;
+
+const datos = await cargarDatos(Astro.locals.cfContext);
+const encontrada = datos.comunidades.find((x) => x.slug === Astro.params.slug);
+if (!encontrada) return new Response(null, { status: 404 });
+const c = encontrada;
 const porcentaje = pct(c);
 const periodos = [3, 6, 12].map((n) => periodo(c, n));
 const ANCHO = 600, ALTO = 200;

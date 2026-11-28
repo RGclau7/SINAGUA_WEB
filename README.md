@@ -18,8 +18,9 @@ Requiere Node 20 o más reciente.
 ## De dónde salen los datos
 
 - Sin configuración, usa los datos de ejemplo de `src/data/ejemplo.json` (se muestra el aviso "datos de ejemplo").
-- Con la variable `SINAGUA_API_URL` (por ejemplo `http://localhost:8081`, ver `.env.example`), pide `GET {SINAGUA_API_URL}/api/v1/publico/comunidades` al servidor de SINAGUA. Con `npm run dev` se piden en cada visita; con `npm run build` se piden una vez y quedan en el sitio.
-- Si el servidor no responde, el build falla a propósito: así nunca se publican datos de ejemplo como si fueran reales.
+- Con la variable `SINAGUA_API_URL` (por ejemplo `http://localhost:8081`, ver `.env.example`), pide `GET {SINAGUA_API_URL}/api/v1/publico/comunidades` al servidor de SINAGUA.
+- **En vivo con respaldo:** el inicio, la página de cada comunidad, el buscador y las fotos se arman en Cloudflare en cada visita (`src/lib/datos.ts`). Lo que un comité publica en el escritorio aparece en menos de un minuto, sin volver a construir. Si el servidor de Render está dormido, la página sale al instante con la última copia buena (en memoria, o la que guardó `integrations/respaldo.mjs` al construir) y por detrás se despierta al servidor.
+- Con servidor configurado nunca se muestran los datos de ejemplo.
 
 Solo aparecen las comunidades cuyo administrador encendió **Publicar en la página web** en el escritorio (módulo "Página web"). La API responde `{ "data": { actualizado, comunidades } }` con solo totales:
 
@@ -47,22 +48,24 @@ Solo aparecen las comunidades cuyo administrador encendió **Publicar en la pág
 - `ultimoCorte`: `null` si todavía no hay cortes.
 - **Nunca** trae nombres de familias, quién debe, domicilios, teléfonos ni nombres del personal.
 
-Cuando el comité cambie datos, hay que volver a construir el sitio (en Cloudflare Pages, con un "deploy hook" o una vez al día).
+Las páginas fijas (qué es, términos, privacidad, 404) se generan al construir. Los encabezados de seguridad están en `public/_headers` y, para las páginas en vivo, en `src/middleware.ts` (mantener los dos iguales).
 
 ## Imagen de cada comunidad
 
-- Si el comité subió una foto desde el escritorio, al construir el sitio se copia a `dist/fotos/` y se muestra.
+- Si el comité subió una foto desde el escritorio, el sitio la sirve en `/fotos/…` (la pide al servidor y el navegador la guarda un día).
 - Si no, se muestra un **color fijo con las iniciales** de la comunidad (el color sale del nombre; el escritorio enseña el mismo).
 
 El mapa interactivo del inicio (Leaflet, mosaicos de OpenStreetMap con su crédito) se descarga solo cuando aparece en pantalla.
 
-## Publicar en Cloudflare Pages
+## Publicar en Cloudflare (Workers)
 
-1. Sube esta carpeta a un repositorio de GitHub.
-2. En Cloudflare Pages: crear proyecto → conectar el repositorio.
-3. Comando de build: `npm run build` · carpeta de salida: `dist`.
-4. (Opcional) variable de entorno `SINAGUA_API_URL`.
-5. Cambia `site` en `astro.config.mjs` por el dominio real.
+Publicado en Cloudflare Workers con el adaptador `@astrojs/cloudflare` (ver `wrangler.jsonc`).
+
+1. En Cloudflare: Workers & Pages → Create → importar el repositorio de GitHub.
+2. Nombre del proyecto: `sinagua-web` (igual que en `wrangler.jsonc`).
+3. Comando de compilación: `npm run build` · comando para implementar: `npx wrangler deploy`.
+4. Variables de compilación (sin cifrar): `SINAGUA_API_URL=https://sinagua.onrender.com` y `NODE_VERSION=22`.
+5. Cada push a `main` vuelve a publicar.
 
 ## Pendiente antes de publicar
 
