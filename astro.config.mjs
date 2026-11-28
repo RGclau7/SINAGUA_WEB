@@ -8,7 +8,7 @@ const modo = process.argv.includes('dev') ? 'development' : 'production';
 const api = (process.env.SINAGUA_API_URL ?? loadEnv(modo, process.cwd(), '').SINAGUA_API_URL ?? '').trim().replace(/\/$/, '');
 
 export default defineConfig({
-  site: 'https://sinagua-web.workers.dev',
+  site: 'https://sinagua-web.sinagua-pozo.workers.dev',
   // Las páginas legales son fijas; inicio, comunidad, buscador y fotos se arman en cada visita.
   output: 'static',
   adapter: cloudflare({ imageService: 'passthrough' }),
