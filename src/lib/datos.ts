@@ -31,7 +31,8 @@ export interface FotoPorCopiar { archivo: string; origen: string }
 
 const API = ((import.meta.env.SINAGUA_API_URL as string | undefined) ?? '').replace(/\/$/, '');
 /** Cuánto se espera a la API antes de avisar que no contesta. */
-const ESPERA_MS = 15000;
+// Al construir (Cloudflare Pages) se espera más: el servidor gratis de Render tarda ~1 minuto en despertar.
+const ESPERA_MS = import.meta.env.DEV ? 15000 : 120000;
 let cache: Datos | null = null;
 let fotos: FotoPorCopiar[] = [];
 
