@@ -55,7 +55,7 @@ const preguntas = [
     <div class="wrap">
       <div class="sec-cab" data-revelar>
         <h2 class="h2">Comunidades que ya publican sus cuentas</h2>
-        <p>{hay ? `Toca un punto del mapa o un nombre de la lista${datos.ejemplo ? ' · datos de ejemplo' : ''}.` : 'Todavía ninguna comunidad publica sus cuentas.'}</p>
+        <p>{hay ? `Busca la tuya por nombre o municipio, o explora el mapa${datos.ejemplo ? ' · datos de ejemplo' : ''}.` : 'Todavía ninguna comunidad publica sus cuentas.'}</p>
       </div>
       {hay ? (
         <div data-revelar><MapaComunidades comunidades={comunidades} /></div>
@@ -159,12 +159,11 @@ const preguntas = [
   .sec-cab .h2 { max-width: 18ch; }
   .sec-cab p { color: var(--suave); max-width: 42ch; font-size: 17px; }
   .sub { color: var(--suave); margin-top: 14px; font-size: 17px; }
-  .vacio { padding: 32px; border: 1px dashed var(--linea); border-radius: 18px; color: var(--suave); text-align: center; background: #fff; }
+  .vacio { padding: 32px; border-radius: 18px; color: var(--suave); text-align: center; background: #fff; }
 
   .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-  .tres > div { display: grid; gap: 12px; align-content: start; border-top: 2px solid var(--tinta); padding-top: 22px; transition: border-color .3s; }
-  .tres > div:hover { border-color: var(--azul); }
-  .tres .n { font-size: 13px; font-weight: 700; color: var(--azul); letter-spacing: .08em; }
+  .tres > div { display: grid; gap: 12px; align-content: start; justify-items: start; }
+  .tres .n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--azul-claro); font-family: var(--titulo); font-size: 15px; font-weight: 700; color: var(--azul); margin-bottom: 4px; }
   .tres h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
   .tres p { color: var(--suave); }
 
@@ -178,8 +177,7 @@ const preguntas = [
 
   .priv { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 72px; align-items: start; }
   .priv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .priv-cols > div { border-top: 2px solid var(--verde); padding-top: 22px; display: grid; gap: 14px; align-content: start; }
-  .priv-cols > div.no { border-top-color: var(--rojo); }
+  .priv-cols > div { display: grid; gap: 14px; align-content: start; }
   .priv-cols h3 { font-size: 18px; font-weight: 700; }
   .priv-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--texto); }
   .priv-cols li { padding-left: 20px; position: relative; }
@@ -187,8 +185,9 @@ const preguntas = [
   .priv-cols .no li::before { background: var(--rojo); }
 
   .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 72px; align-items: start; }
-  .faq { border-top: 1px solid var(--linea); }
-  details { border-bottom: 1px solid var(--linea); }
+  .faq { display: grid; gap: 10px; }
+  details { background: #fff; border-radius: 16px; padding: 0 22px; transition: box-shadow .2s; }
+  details:hover, details[open] { box-shadow: 0 6px 20px rgba(15, 37, 51, .07); }
   summary { cursor: pointer; list-style: none; padding: 22px 48px 22px 0; font-weight: 700; font-size: 18px; position: relative; transition: color .2s; }
   summary:hover { color: var(--azul); }
   summary::-webkit-details-marker { display: none; }
