@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Buscador from '../components/Buscador.astro';
 import MapaComunidades from '../components/MapaComunidades.astro';
+import Icono from '../components/Icono.astro';
 import { cargarDatos } from '../lib/datos';
 
 // Se arma en cada visita con los datos más recientes (ver lib/datos.ts).
@@ -40,13 +41,13 @@ const preguntas = [
   <section id="ver" class="seccion">
     <div class="wrap">
       <div class="sec-cab" data-revelar>
-        <h2 class="h2">Todo lo importante, en un vistazo</h2>
+        <div><p class="etiqueta">Qué puedes consultar</p><h2 class="h2">Todo lo importante, en un vistazo</h2></div>
         <p>Cada comité publica sus totales desde SINAGUA. Tú solo buscas tu comunidad.</p>
       </div>
       <div class="tres">
-        <div data-revelar style="--d: 0"><span class="n">01</span><h3>Lo que entró y se gastó</h3><p>Cuotas, multas y cada gasto del pozo: luz de la bomba, reparaciones, cloro. Mes por mes.</p></div>
-        <div data-revelar style="--d: 1"><span class="n">02</span><h3>Lo que hay en caja</h3><p>El saldo del pozo al día, publicado por el comité de tu comunidad.</p></div>
-        <div data-revelar style="--d: 2"><span class="n">03</span><h3>Si las cuentas cuadran</h3><p>El resultado del último corte de caja, sin rodeos.</p></div>
+        <div data-revelar style="--d: 0"><span class="n"><Icono nombre="grafica" tam={22} /></span><h3>Lo que entró y se gastó</h3><p>Cuotas, multas y cada gasto del pozo: luz de la bomba, reparaciones, cloro. Mes por mes.</p></div>
+        <div data-revelar style="--d: 1"><span class="n"><Icono nombre="alcancia" tam={22} /></span><h3>Lo que hay en caja</h3><p>El saldo del pozo al día, publicado por el comité de tu comunidad.</p></div>
+        <div data-revelar style="--d: 2"><span class="n"><Icono nombre="balanza" tam={22} /></span><h3>Si las cuentas cuadran</h3><p>El resultado del último corte de caja, sin rodeos.</p></div>
       </div>
     </div>
   </section>
@@ -54,7 +55,7 @@ const preguntas = [
   <section id="mapa" class="seccion fondo">
     <div class="wrap">
       <div class="sec-cab" data-revelar>
-        <h2 class="h2">Comunidades que ya publican sus cuentas</h2>
+        <div><p class="etiqueta">Busca tu comunidad</p><h2 class="h2">Comunidades que ya publican sus cuentas</h2></div>
         <p>{hay ? `Busca la tuya por nombre o municipio, o explora el mapa${datos.ejemplo ? ' · datos de ejemplo' : ''}.` : 'Todavía ninguna comunidad publica sus cuentas.'}</p>
       </div>
       {hay ? (
@@ -79,16 +80,17 @@ const preguntas = [
   <section class="seccion">
     <div class="wrap priv">
       <div data-revelar>
+        <p class="etiqueta">Privacidad</p>
         <h2 class="h2">Tu privacidad está protegida</h2>
         <p class="sub">Solo cifras totales de la comunidad. Nadie puede ser identificado. Lee el <a href="/privacidad">aviso de privacidad</a>.</p>
       </div>
       <div class="priv-cols">
         <div data-revelar style="--d: 1">
-          <h3>Lo que sí verás</h3>
+          <h3><span class="ic"><Icono nombre="check" tam={18} /></span>Lo que sí verás</h3>
           <ul><li>Totales de lo que entró y se gastó</li><li>Saldo de la caja del pozo</li><li>Si los cortes de caja cuadran</li></ul>
         </div>
         <div data-revelar style="--d: 2" class="no">
-          <h3>Lo que nunca verás</h3>
+          <h3><span class="ic"><Icono nombre="cerrar" tam={18} /></span>Lo que nunca verás</h3>
           <ul><li>Nombres de familias ni quién debe</li><li>Domicilios ni teléfonos</li><li>Datos del comité o de los cobradores</li></ul>
         </div>
       </div>
@@ -97,7 +99,7 @@ const preguntas = [
 
   <section id="preguntas" class="seccion fondo">
     <div class="wrap faq-grid">
-      <h2 class="h2" data-revelar>Preguntas frecuentes</h2>
+      <div data-revelar><p class="etiqueta">Dudas</p><h2 class="h2">Preguntas frecuentes</h2><p class="sub">¿No encuentras tu respuesta? Pregunta en la asamblea o al comité del agua.</p></div>
       <div class="faq" data-revelar style="--d: 1">
         {preguntas.map(([q, a]) => (
           <details><summary>{q}<span class="mas" aria-hidden="true"></span></summary><p>{a}</p></details>
@@ -157,13 +159,16 @@ const preguntas = [
   .h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
   .sec-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; margin-bottom: 48px; }
   .sec-cab .h2 { max-width: 18ch; }
-  .sec-cab p { color: var(--suave); max-width: 42ch; font-size: 17px; }
+  .etiqueta { margin-bottom: 10px; }
+  .sec-cab p:not(.etiqueta) { color: var(--suave); max-width: 42ch; font-size: 17px; }
   .sub { color: var(--suave); margin-top: 14px; font-size: 17px; }
   .vacio { padding: 32px; border-radius: 18px; color: var(--suave); text-align: center; background: #fff; }
 
   .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-  .tres > div { display: grid; gap: 12px; align-content: start; justify-items: start; }
-  .tres .n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--azul-claro); font-family: var(--titulo); font-size: 15px; font-weight: 700; color: var(--azul); margin-bottom: 4px; }
+  .tres { gap: 24px !important; }
+  .tres > div { display: grid; gap: 10px; align-content: start; justify-items: start; background: var(--fondo); border-radius: 20px; padding: 28px; transition: transform .25s, box-shadow .25s; }
+  .tres > div:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15, 37, 51, .08); }
+  .tres .n { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--azul); margin-bottom: 6px; box-shadow: 0 2px 8px rgba(15, 37, 51, .06); }
   .tres h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
   .tres p { color: var(--suave); }
 
@@ -177,7 +182,12 @@ const preguntas = [
 
   .priv { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 72px; align-items: start; }
   .priv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .priv-cols > div { display: grid; gap: 14px; align-content: start; }
+  .priv-cols { gap: 20px !important; }
+  .priv-cols > div { display: grid; gap: 16px; align-content: start; background: var(--verde-claro); border-radius: 20px; padding: 26px; }
+  .priv-cols > div.no { background: #FCEDEB; }
+  .priv-cols h3 { display: flex; align-items: center; gap: 10px; }
+  .ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--verde); color: #fff; flex: none; }
+  .no .ic { background: var(--rojo); }
   .priv-cols h3 { font-size: 18px; font-weight: 700; }
   .priv-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--texto); }
   .priv-cols li { padding-left: 20px; position: relative; }

@@ -52,9 +52,9 @@ function barras(p: ReturnType<typeof periodo>) {
           <p class="rango">De {p.desde && mesLargo(p.desde)} a {p.hasta && mesLargo(p.hasta)}</p>
           <p class="cuadre">Al empezar el periodo había {pesos(c.caja - (p.entro - p.gasto))} en caja. Más lo que entró ({pesos(p.entro)}), menos lo que se gastó ({pesos(p.gasto)}), da lo que hay hoy: <strong>{pesos(c.caja)}</strong>.</p>
           <div class="cifras">
-            <div class="caja"><span>Hay en caja hoy</span><strong>{pesos(c.caja)}</strong></div>
-            <div><span>Entró</span><strong>{pesos(p.entro)}</strong></div>
-            <div><span>Se gastó</span><strong>{pesos(p.gasto)}</strong></div>
+            <div class="caja"><span><Icono nombre="alcancia" tam={18} />Hay en caja hoy</span><strong>{pesos(c.caja)}</strong></div>
+            <div class="entro"><span><Icono nombre="grafica" tam={18} />Entró</span><strong>{pesos(p.entro)}</strong></div>
+            <div class="gasto"><span><Icono nombre="documento" tam={18} />Se gastó</span><strong>{pesos(p.gasto)}</strong></div>
           </div>
 
           <div class="estado">
@@ -108,7 +108,7 @@ function barras(p: ReturnType<typeof periodo>) {
       );
     })}
 
-    <p class="dudas">¿Dudas sobre estas cuentas? Pregunta en la asamblea o al comité del agua de tu comunidad. Esta información es solo informativa y no sustituye recibos ni actas oficiales.</p>
+    <p class="dudas"><Icono nombre="info" tam={20} />¿Dudas sobre estas cuentas? Pregunta en la asamblea o al comité del agua de tu comunidad. Esta información es solo informativa y no sustituye recibos ni actas oficiales.</p>
   </div>
 </Base>
 
@@ -136,13 +136,18 @@ function barras(p: ReturnType<typeof periodo>) {
   .cuerpo { padding-top: 32px; padding-bottom: 64px; }
   .rango { color: var(--suave); font-size: 15px; }
   .cuadre { color: var(--texto); font-size: 15px; margin: 4px 0 16px; }
-  .cifras { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px 32px; padding: 8px 0 8px; }
-  .cifras > div { display: flex; flex-direction: column; }
+  .cifras { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; margin-top: 8px; }
+  .cifras > div { display: flex; flex-direction: column; gap: 4px; background: var(--fondo); border-radius: 20px; padding: 20px 22px; }
+  .cifras > div.caja { background: var(--azul-claro); }
+  .cifras span { display: flex; align-items: center; gap: 8px; }
+  .cifras .caja span { color: var(--azul-osc); }
+  .cifras .entro :global(.icono) { color: var(--azul); }
+  .cifras .gasto :global(.icono) { color: #C77A1E; }
   .cifras span { color: var(--suave); font-size: 15px; }
   .cifras strong { font-family: var(--titulo); font-size: clamp(26px, 3vw, 34px); }
   .cifras .caja strong { color: var(--azul); font-size: clamp(32px, 4vw, 44px); }
 
-  .estado { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 24px 28px; margin-top: 24px; background: var(--fondo); border-radius: 20px; align-items: center; }
+  .estado { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 22px 24px; margin-top: 16px; background: #fff; border-radius: 20px; align-items: center; box-shadow: inset 0 0 0 1.5px #E6EEF3; }
   .fila { display: flex; justify-content: space-between; gap: 12px; }
   .barra { height: 10px; background: #E3EAEF; border-radius: 99px; margin-top: 8px; overflow: hidden; }
   .barra > div { height: 100%; background: var(--azul); border-radius: 99px; }
@@ -154,7 +159,8 @@ function barras(p: ReturnType<typeof periodo>) {
   .corte.no .icono-corte { background: #FFF1D6; color: #7A4A00; }
   .corte small { display: block; color: var(--suave); }
 
-  .dos { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding-top: 32px; }
+  .dos { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .dos > div { background: #fff; border-radius: 20px; padding: 24px; box-shadow: inset 0 0 0 1.5px #E6EEF3; }
   h3 { font-size: 20px; margin-bottom: 16px; }
   .grafica { width: 100%; height: auto; display: block; }
   .leyenda { display: flex; gap: 18px; font-size: 14px; color: var(--suave); margin-top: 8px; }
@@ -163,16 +169,21 @@ function barras(p: ReturnType<typeof periodo>) {
   .l-ambar::before { background: #E39B3B; }
   .conceptos { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
   .suave { color: var(--suave); }
-  .dudas { margin-top: 48px; color: var(--suave); font-size: 15px; max-width: 70ch; }
+  .dudas { margin-top: 32px; display: flex; gap: 12px; align-items: flex-start; background: var(--fondo); border-radius: 16px; padding: 16px 20px; color: var(--texto); font-size: 15px; }
+  .dudas :global(.icono) { color: var(--azul); margin-top: 2px; }
 
   @media (max-width: 900px) {
     .cab-grid, .dos, .estado { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .dos { gap: 12px; }
     .cab-img { order: -1; }
     .cab-img :global(.img-com) { height: 140px !important; }
   }
   @media (max-width: 600px) {
     .cifras { grid-template-columns: 1fr 1fr; }
+    .cifras { gap: 10px; }
     .cifras .caja { grid-column: 1 / -1; }
+    .cifras > div { padding: 16px 18px; }
     .estado { padding: 20px; gap: 20px; }
+    .dos > div { padding: 20px; }
   }
 </style>
