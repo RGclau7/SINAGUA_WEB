@@ -51,7 +51,7 @@ const descargas: Descarga[] = [
     detalle: 'Mac con procesador Intel',
     archivo: 'SINAGUA-Mac-Intel.zip',
     tamano: '49 MB',
-    enlace: '',
+    enlace: 'https://drive.google.com/file/d/1PfiB7MAgry6OVbcOMEErjDwb2FvNzLB2/view?usp=sharing',
   },
 ];
 
