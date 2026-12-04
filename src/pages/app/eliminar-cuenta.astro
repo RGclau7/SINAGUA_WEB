@@ -1,0 +1,45 @@
+---
+// Copia fija del texto que publica el servidor (/eliminar-cuenta) para que Google Play y cualquier
+// persona lo puedan abrir aunque el servidor de la nube esté dormido. Si cambia el texto en el
+// servidor (backend/resources/views/legal), actualiza también esta página.
+import Base from '../../layouts/Base.astro';
+---
+<Base titulo="Eliminar tu cuenta · SINAGUA" pedirTerminos={false}>
+  <div class="wrap legal-app">
+    <article>
+      <h1>Cómo eliminar tu cuenta de SINAGUA</h1>
+      <p class="meta">App SINAGUA (Android, escritorio y web) · Última actualización: 30 de noviembre de 2026</p>
+      <p class="resumen">Puedes pedir en cualquier momento que se elimine tu cuenta de SINAGUA y los datos personales asociados. No tiene costo.</p>
+
+      <h2>1. Cómo pedirlo</h2>
+      <ul>
+        <li><strong>Si eres de una familia</strong> (entras con tu correo y el PIN de tu familia): pídelo al comité del agua de tu comunidad. Sus datos de contacto están en el aviso de privacidad de tu comunidad, que abres desde la app.</li>
+        <li><strong>Si eres administrador o cobrador</strong>, o si el comité no te responde: escribe a <a href="mailto:sinagua.pozo@gmail.com?subject=Eliminar%20mi%20cuenta%20de%20SINAGUA">sinagua.pozo@gmail.com</a> con el asunto «Eliminar mi cuenta de SINAGUA», desde el correo con el que entras a la app, e indica tu comunidad.</li>
+      </ul>
+      <p>Confirmaremos que la solicitud viene de la persona dueña de la cuenta y responderemos en un plazo máximo de 20 días hábiles.</p>
+
+      <h2>2. Qué se elimina</h2>
+      <ul>
+        <li>Tu acceso: correo, PIN o contraseña y sesiones abiertas.</li>
+        <li>Tus datos de contacto (nombre, teléfono), tu foto o identificación y tus fotos de reportes.</li>
+        <li>La ubicación guardada en tus reportes y tus mensajes con el comité.</li>
+      </ul>
+
+      <h2>3. Qué se conserva y por cuánto tiempo</h2>
+      <p>Los pagos, recibos y la bitácora de movimientos de dinero del pozo se conservan sin datos que te identifiquen el tiempo que exijan las obligaciones aplicables, porque son parte de las cuentas de la comunidad. Después se eliminan.</p>
+
+      <p><a href="/app/privacidad">Consulta el aviso de privacidad integral de SINAGUA.</a></p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .legal-app { padding-top: 40px; padding-bottom: 72px; }
+  article { max-width: 760px; color: var(--texto); }
+  article :global(h1) { font-size: clamp(28px, 4vw, 38px); color: var(--tinta); line-height: 1.2; margin: 0 0 6px; }
+  article :global(.meta) { color: var(--suave); font-size: 15px; margin: 0 0 20px; }
+  article :global(.resumen) { border-left: 4px solid var(--azul); padding: 8px 14px; margin: 0 0 12px; }
+  article :global(h2) { font-size: 20px; color: var(--tinta); margin: 30px 0 8px; }
+  article :global(p) { margin: 0 0 12px; }
+  article :global(ul) { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; }
+</style>
