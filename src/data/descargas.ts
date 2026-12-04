@@ -42,7 +42,7 @@ const descargas: Descarga[] = [
     detalle: 'M1, M2, M3, M4 o más reciente',
     archivo: 'SINAGUA-Mac-AppleSilicon.zip',
     tamano: '47 MB',
-    enlace: '',
+    enlace: 'https://drive.google.com/file/d/1U88usyAUfCDwvxoOC4co6wEKkGGylNOM/view?usp=sharing',
   },
   {
     id: 'mac-intel',
