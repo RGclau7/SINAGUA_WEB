@@ -133,7 +133,10 @@ const preguntas = [
         <h2>¿Qué es SINAGUA?</h2>
         <p>El sistema que usan los comités del agua para llevar en orden los cobros, los gastos y los cortes de caja del pozo comunitario.</p>
       </div>
-      <a class="btn btn-claro" href="/que-es">Conocer SINAGUA</a>
+      <div class="banda-btns">
+        <a class="btn btn-claro" href="/que-es">Conocer SINAGUA</a>
+        <a class="btn btn-borde" href="/descargar"><Icono nombre="descargar" tam={20} /> Descargar app de escritorio</a>
+      </div>
     </div>
   </section>
 </Base>
@@ -248,6 +251,9 @@ const preguntas = [
   .banda p { color: #C2D6E2; font-size: 17px; max-width: 56ch; }
   .btn-claro { background: #fff; color: var(--azul-osc); }
   .btn-claro:hover { color: var(--azul-osc); }
+  .banda-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-borde { border: 1px solid rgba(255, 255, 255, .5); color: #fff; }
+  .btn-borde:hover { background: #fff; color: var(--azul-osc); }
 
   /* ---------- Aparición al bajar ---------- */
   :global(.revelar-listo) [data-revelar] { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 120ms); }
