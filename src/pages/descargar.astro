@@ -33,7 +33,7 @@ import { app, opciones } from '../data/descargas';
               <small>{d.archivo} · {d.tamano}</small>
             </div>
             {d.url ? (
-              <a class="btn btn-azul" href={d.url} target="_blank" rel="noopener" data-descargar={d.sistema}>
+              <a class="btn btn-azul" href={d.url} rel="noopener" data-descargar={d.sistema}>
                 <Icono nombre="descargar" tam={20} /> Descargar
               </a>
             ) : (
@@ -100,7 +100,8 @@ import { app, opciones } from '../data/descargas';
     document.querySelectorAll<HTMLElement>(`.op[data-sistema="${sistema}"]`).forEach((el) => el.classList.add('recom'));
   }
 
-  // La descarga se abre aparte (Drive), así la persona se queda aquí: se avisa y se baja a los pasos de su sistema.
+  // Drive responde con el archivo, así que el navegador lo descarga sin salir ni abrir otra pestaña:
+  // se avisa y se baja a los pasos de su sistema.
   document.querySelectorAll<HTMLAnchorElement>('[data-descargar]').forEach((a) => {
     a.addEventListener('click', () => {
       document.querySelector<HTMLElement>('[data-listo]')?.removeAttribute('hidden');
