@@ -11,15 +11,15 @@ import { app, opciones } from '../data/descargas';
         <p class="kicker">App de escritorio · versión {app.version}</p>
         <h1>Descarga SINAGUA para tu computadora</h1>
         <p class="bajada">La herramienta del comité del agua para registrar cobros, gastos y cortes de caja. Gratis, para Windows y Mac.</p>
-        <p class="aviso-cel" data-solo-celular hidden>
-          <Icono nombre="info" tam={18} /> Estás en un celular. Esta app es para computadora: abre esta página desde una laptop o PC.
+        <p class="aviso-cel solo-cel">
+          <Icono nombre="info" tam={18} /> Estás en un celular o tableta. Esta app es para computadora: abre esta página desde una laptop o PC para descargarla.
         </p>
       </div>
       <span class="intro-ic" aria-hidden="true"><Icono nombre="computadora" tam={64} /></span>
     </div>
   </section>
 
-  <section class="seccion">
+  <section id="descargas" class="seccion solo-compu">
     <div class="wrap">
       <h2 class="h2">Elige tu computadora</h2>
       <p class="sub" data-sugerencia>Descarga el archivo que corresponde a tu equipo.</p>
@@ -33,7 +33,7 @@ import { app, opciones } from '../data/descargas';
               <small>{d.archivo} · {d.tamano}</small>
             </div>
             {d.url ? (
-              <a class="btn btn-azul" href={d.url} rel="noopener" download={d.archivo}>
+              <a class="btn btn-azul" href={d.url} target="_blank" rel="noopener" data-descargar={d.sistema}>
                 <Icono nombre="descargar" tam={20} /> Descargar
               </a>
             ) : (
@@ -46,9 +46,12 @@ import { app, opciones } from '../data/descargas';
     </div>
   </section>
 
-  <section class="seccion fondo">
+  <section id="instalar" class="seccion fondo solo-compu">
     <div class="wrap">
       <h2 class="h2">Cómo instalarla</h2>
+      <p class="listo" data-listo hidden role="status">
+        <Icono nombre="check" tam={20} /> <span><b>Tu descarga comenzó.</b> Cuando termine, sigue los pasos de abajo para instalarla.</span>
+      </p>
       <div class="pasos">
         <div data-sistema="windows">
           <h3>En Windows</h3>
@@ -93,12 +96,20 @@ import { app, opciones } from '../data/descargas';
   const ua = navigator.userAgent;
   const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const sistema = celular ? null : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS X/i.test(ua) ? 'mac' : null;
-  if (celular) document.querySelector<HTMLElement>('[data-solo-celular]')?.removeAttribute('hidden');
   if (sistema) {
     document.querySelectorAll<HTMLElement>(`.op[data-sistema="${sistema}"]`).forEach((el) => el.classList.add('recom'));
     const sug = document.querySelector<HTMLElement>('[data-sugerencia]');
     if (sug) sug.textContent = sistema === 'windows' ? 'Parece que usas Windows: te marcamos esa opción.' : 'Parece que usas una Mac: elige Apple o Intel según tu equipo.';
   }
+
+  // La descarga se abre aparte (Drive), así la persona se queda aquí: se avisa y se baja a los pasos de su sistema.
+  document.querySelectorAll<HTMLAnchorElement>('[data-descargar]').forEach((a) => {
+    a.addEventListener('click', () => {
+      document.querySelector<HTMLElement>('[data-listo]')?.removeAttribute('hidden');
+      document.querySelectorAll<HTMLElement>('.pasos > div').forEach((p) => p.classList.toggle('activo', p.dataset.sistema === a.dataset.descargar));
+      setTimeout(() => document.getElementById('instalar')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
+    });
+  });
 </script>
 
 <style>
@@ -107,8 +118,11 @@ import { app, opciones } from '../data/descargas';
   .kicker { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #A9D8EC; margin-bottom: 14px; }
   .intro h1 { font-size: clamp(32px, 4.6vw, 50px); letter-spacing: -.02em; margin-bottom: 16px; max-width: 18ch; }
   .bajada { max-width: 44ch; font-size: 19px; color: #D7E9F2; }
-  .aviso-cel { display: flex; gap: 8px; align-items: flex-start; margin-top: 20px; padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, .14); max-width: 44ch; }
-  .aviso-cel[hidden] { display: none; }
+  .aviso-cel { align-items: flex-start; gap: 8px; margin-top: 20px; padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, .14); max-width: 44ch; }
+  .listo { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; padding: 14px 18px; border-radius: 14px; background: var(--verde-claro); color: var(--verde-osc); }
+  .listo[hidden] { display: none; }
+  .listo :global(.icono) { margin-top: 2px; }
+  .pasos > div.activo { box-shadow: 0 0 0 2px var(--azul), 0 14px 36px rgba(11, 111, 164, .14); }
   .aviso-cel :global(.icono) { margin-top: 3px; }
   .intro-ic { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 32px; background: rgba(255, 255, 255, .12); flex: none; }
 

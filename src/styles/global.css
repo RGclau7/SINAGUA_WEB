@@ -42,6 +42,14 @@ p { margin: 0; }
 .chip-ok .si-pend, .chip-pend .si-ok, .chip-sin .si-ok, .chip-sin .si-pend { display: none; }
 .chip-sin { background: #EEF2F5; color: #44525C; }
 .icono { flex: none; }
+/* La app de escritorio solo se ofrece en computadoras: se oculta en celulares y tabletas (pantalla táctil sin mouse). */
+.solo-cel { display: none !important; }
+:root.es-cel .solo-compu { display: none !important; }
+:root.es-cel .solo-cel { display: flex !important; }
+@media (hover: none) and (pointer: coarse) {
+  .solo-compu { display: none !important; }
+  .solo-cel { display: flex !important; }
+}
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
   .seccion { padding: 56px 0; }

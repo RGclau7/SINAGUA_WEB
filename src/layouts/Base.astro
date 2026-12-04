@@ -37,6 +37,11 @@ const {
     {pedirTerminos && <AvisoTerminos />}
   </body>
 </html>
+<script>
+  // Respaldo de la regla CSS (hover/pointer): marca celulares y tabletas para ocultar la descarga de escritorio.
+  const ua = navigator.userAgent;
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('es-cel');
+</script>
 <style is:global>
   body { min-height: 100vh; display: flex; flex-direction: column; }
   main { flex: 1; }
