@@ -33,7 +33,7 @@ const descargas: Descarga[] = [
     detalle: 'Windows 10 u 11 de 64 bits',
     archivo: 'SINAGUA-Windows.zip',
     tamano: '44 MB',
-    enlace: '',
+    enlace: 'https://drive.google.com/file/d/1YiJW9JMqL6FR2Mr1t1IDs1jBOqUZJW5U/view?usp=sharing',
   },
   {
     id: 'mac-apple',
