@@ -1,11 +1,11 @@
 // Enlaces de descarga de la app de escritorio de SINAGUA.
 //
 // Para publicar una versión nueva:
-//   1. Sube los 3 zips (SINAGUA-PARA-COMPARTIR) a Google Drive, con acceso "Cualquier persona con el enlace".
-//      Para que el enlace no cambie, en Drive usa clic derecho › "Administrar versiones" › "Subir nueva versión".
-//   2. Pega aquí el enlace de compartir de cada zip (sirve tal cual: https://drive.google.com/file/d/…/view?usp=sharing).
-//      También sirve cualquier otra dirección de descarga directa (por ejemplo, de GitHub Releases).
-//   3. Actualiza `version` y `fecha`, y vuelve a publicar la web.
+//   1. En github.com/abis7/sinagua-descargas (repositorio público) crea un Release nuevo y adjunta los 3 zips
+//      de SINAGUA-PARA-COMPARTIR con estos mismos nombres. Los enlaces usan /releases/latest/, así que
+//      no cambian: siempre bajan el último Release publicado.
+//   2. Actualiza `version` y `fecha`, y vuelve a publicar la web.
+//   (Se dejó Google Drive porque con archivos grandes siempre muestra un aviso de virus antes de descargar.)
 // Si un enlace se deja vacío, su botón aparece como "Próximamente".
 
 export const app = {
@@ -33,7 +33,7 @@ const descargas: Descarga[] = [
     detalle: 'Windows 10 u 11 de 64 bits',
     archivo: 'SINAGUA-Windows.zip',
     tamano: '44 MB',
-    enlace: 'https://drive.google.com/file/d/12RN9TgezppUIpMOTS3plnb8ivWJnFU7m/view?usp=sharing',
+    enlace: 'https://github.com/abis7/sinagua-descargas/releases/latest/download/SINAGUA-Windows.zip',
   },
   {
     id: 'mac-apple',
@@ -42,7 +42,7 @@ const descargas: Descarga[] = [
     detalle: 'M1, M2, M3, M4 o más reciente',
     archivo: 'SINAGUA-Mac-AppleSilicon.zip',
     tamano: '47 MB',
-    enlace: 'https://drive.google.com/file/d/1v2Zf-jSbBGToUszZwD3VQDR9XVVdDG3H/view?usp=sharing',
+    enlace: 'https://github.com/abis7/sinagua-descargas/releases/latest/download/SINAGUA-Mac-AppleSilicon.zip',
   },
   {
     id: 'mac-intel',
@@ -51,7 +51,7 @@ const descargas: Descarga[] = [
     detalle: 'Mac con procesador Intel',
     archivo: 'SINAGUA-Mac-Intel.zip',
     tamano: '49 MB',
-    enlace: 'https://drive.google.com/file/d/10AoUBre9kZc2p9UsdZ_y1JHns7we2hDd/view?usp=sharing',
+    enlace: 'https://github.com/abis7/sinagua-descargas/releases/latest/download/SINAGUA-Mac-Intel.zip',
   },
 ];
 
