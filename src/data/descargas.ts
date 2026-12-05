@@ -55,12 +55,14 @@ const descargas: Descarga[] = [
   },
 ];
 
-/** Convierte un enlace de compartir de Google Drive en uno que descarga el archivo directo. */
+/** Convierte un enlace de compartir de Google Drive en uno que descarga el archivo directo, sin pantalla de aviso. */
 export function enlaceDirecto(enlace: string): string {
   const e = enlace.trim();
   if (!e) return '';
   const id = e.match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1] ?? e.match(/drive\.google\.com\/.*[?&]id=([\w-]+)/)?.[1];
-  return id ? `https://drive.google.com/uc?export=download&id=${id}` : e;
+  // drive.usercontent con confirm=t baja el archivo directo, sin el aviso de "no se puede analizar en busca de virus"
+  // que Drive pone a los archivos grandes (así la persona no sale de la página).
+  return id ? `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t` : e;
 }
 
 export const opciones = descargas.map((d) => ({ ...d, url: enlaceDirecto(d.enlace) }));
