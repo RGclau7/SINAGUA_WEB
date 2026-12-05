@@ -1,7 +1,7 @@
 // Enlaces de descarga de la app de escritorio de SINAGUA.
 //
 // Para publicar una versión nueva:
-//   1. En github.com/abis7/sinagua-descargas (repositorio público) crea un Release nuevo y adjunta los 3 zips
+//   1. En github.com/RGclau7/sinagua-descargas (repositorio público) crea un Release nuevo y adjunta los 3 zips
 //      de SINAGUA-PARA-COMPARTIR con estos mismos nombres. Los enlaces usan /releases/latest/, así que
 //      no cambian: siempre bajan el último Release publicado.
 //   2. Actualiza `version` y `fecha`, y vuelve a publicar la web.
@@ -33,7 +33,7 @@ const descargas: Descarga[] = [
     detalle: 'Windows 10 u 11 de 64 bits',
     archivo: 'SINAGUA-Windows.zip',
     tamano: '44 MB',
-    enlace: 'https://github.com/abis7/sinagua-descargas/releases/latest/download/SINAGUA-Windows.zip',
+    enlace: 'https://github.com/RGclau7/sinagua-descargas/releases/latest/download/SINAGUA-Windows.zip',
   },
   {
     id: 'mac-apple',
@@ -42,7 +42,7 @@ const descargas: Descarga[] = [
     detalle: 'M1, M2, M3, M4 o más reciente',
     archivo: 'SINAGUA-Mac-AppleSilicon.zip',
     tamano: '47 MB',
-    enlace: 'https://github.com/abis7/sinagua-descargas/releases/latest/download/SINAGUA-Mac-AppleSilicon.zip',
+    enlace: 'https://github.com/RGclau7/sinagua-descargas/releases/latest/download/SINAGUA-Mac-AppleSilicon.zip',
   },
   {
     id: 'mac-intel',
@@ -51,7 +51,7 @@ const descargas: Descarga[] = [
     detalle: 'Mac con procesador Intel',
     archivo: 'SINAGUA-Mac-Intel.zip',
     tamano: '49 MB',
-    enlace: 'https://github.com/abis7/sinagua-descargas/releases/latest/download/SINAGUA-Mac-Intel.zip',
+    enlace: 'https://github.com/RGclau7/sinagua-descargas/releases/latest/download/SINAGUA-Mac-Intel.zip',
   },
 ];
 
