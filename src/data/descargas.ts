@@ -9,7 +9,7 @@
 // Si un enlace se deja vacío, su botón aparece como "Próximamente".
 
 export const app = {
-  version: '1.0',
+  version: '1.1',
   fecha: 'diciembre de 2026',
 };
 
@@ -33,7 +33,7 @@ const descargas: Descarga[] = [
     detalle: 'Windows 10 u 11 de 64 bits',
     archivo: 'SINAGUA-Windows.zip',
     tamano: '44 MB',
-    enlace: 'https://drive.google.com/file/d/1YiJW9JMqL6FR2Mr1t1IDs1jBOqUZJW5U/view?usp=sharing',
+    enlace: 'https://drive.google.com/file/d/12RN9TgezppUIpMOTS3plnb8ivWJnFU7m/view?usp=sharing',
   },
   {
     id: 'mac-apple',
@@ -42,7 +42,7 @@ const descargas: Descarga[] = [
     detalle: 'M1, M2, M3, M4 o más reciente',
     archivo: 'SINAGUA-Mac-AppleSilicon.zip',
     tamano: '47 MB',
-    enlace: 'https://drive.google.com/file/d/1U88usyAUfCDwvxoOC4co6wEKkGGylNOM/view?usp=sharing',
+    enlace: 'https://drive.google.com/file/d/1v2Zf-jSbBGToUszZwD3VQDR9XVVdDG3H/view?usp=sharing',
   },
   {
     id: 'mac-intel',
@@ -51,7 +51,7 @@ const descargas: Descarga[] = [
     detalle: 'Mac con procesador Intel',
     archivo: 'SINAGUA-Mac-Intel.zip',
     tamano: '49 MB',
-    enlace: 'https://drive.google.com/file/d/1PfiB7MAgry6OVbcOMEErjDwb2FvNzLB2/view?usp=sharing',
+    enlace: 'https://drive.google.com/file/d/10AoUBre9kZc2p9UsdZ_y1JHns7we2hDd/view?usp=sharing',
   },
 ];
 
