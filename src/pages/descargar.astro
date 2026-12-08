@@ -25,7 +25,7 @@ import { app, opciones } from '../data/descargas';
       <p class="sub">Descarga el archivo que corresponde a tu equipo.</p>
       <ul class="opciones">
         {opciones.map((d) => (
-          <li class="op" data-sistema={d.sistema}>
+          <li class="op" data-sistema={d.sistema} data-op={d.id}>
             <span class="op-recom">Recomendado</span>
             <div class="op-txt">
               <h3>{d.titulo}</h3>
@@ -96,8 +96,38 @@ import { app, opciones } from '../data/descargas';
   const ua = navigator.userAgent;
   const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const sistema = celular ? null : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS X/i.test(ua) ? 'mac' : null;
-  if (sistema) {
-    document.querySelectorAll<HTMLElement>(`.op[data-sistema="${sistema}"]`).forEach((el) => el.classList.add('recom'));
+  const marcar = (selector: string) => document.querySelectorAll<HTMLElement>(selector).forEach((el) => el.classList.add('recom'));
+
+  // En Mac el navegador no siempre dice qué chip tiene; se averigua con lo que haya disponible.
+  // Devuelve 'mac-apple', 'mac-intel' o null si no se puede saber.
+  async function chipMac(): Promise<string | null> {
+    // 1) Chrome y Edge lo dicen directo.
+    try {
+      const uad = (navigator as any).userAgentData;
+      if (uad?.getHighEntropyValues) {
+        const { architecture } = await uad.getHighEntropyValues(['architecture']);
+        if (architecture === 'arm') return 'mac-apple';
+        if (architecture === 'x86') return 'mac-intel';
+      }
+    } catch {}
+    // 2) Safari y Firefox: por la tarjeta de video que reporta WebGL.
+    try {
+      const gl = document.createElement('canvas').getContext('webgl') as WebGLRenderingContext | null;
+      if (!gl) return null;
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const tarjeta = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(tarjeta)) return 'mac-intel';
+      if (/Apple M\d/i.test(tarjeta)) return 'mac-apple';
+      // Safari solo dice "Apple GPU": los chips Apple manejan texturas ASTC y las Mac Intel no.
+      return gl.getExtension('WEBGL_compressed_texture_astc') ? 'mac-apple' : 'mac-intel';
+    } catch {
+      return null;
+    }
+  }
+
+  if (sistema === 'windows') marcar('.op[data-sistema="windows"]');
+  if (sistema === 'mac') {
+    chipMac().then((chip) => marcar(chip ? `.op[data-op="${chip}"]` : '.op[data-sistema="mac"]'));
   }
 
   // Drive responde con el archivo, así que el navegador lo descarga sin salir ni abrir otra pestaña:
